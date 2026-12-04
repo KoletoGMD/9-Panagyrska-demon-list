@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9-ta panagyrska demon list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f6f3fb;--panel:#fff;--ink:#1b1730;--mute:#6c6585;--line:#e2dcf0;--acc:#d6245a;--gold:#c58a00}
+@media (prefers-color-scheme:dark){:root{--bg:#110e1d;--panel:#1b1730;--ink:#f1edfb;--mute:#9d95bb;--line:#2e2849;--acc:#ff4f7f;--gold:#ffc83d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 16px 64px}
+h1{font:800 clamp(26px,6vw,44px)/1.05 Unbounded,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 22px}
+nav{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+button,input{font:inherit;color:inherit}
+nav button{background:none;border:1px solid var(--line);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.adm{margin-left:auto;border-style:dashed}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.item{margin-bottom:8px}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.row:hover{border-color:var(--acc)}
+.item.top .row{border-color:var(--gold)}
+.pl{font:800 18px Unbounded,sans-serif;color:var(--acc)}
+.item.top .pl{color:var(--gold)}
+.nm{font-weight:800;font-size:17px}
+.arrow{color:var(--mute);font-size:13px;white-space:nowrap}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tools input{flex:1 1 160px}
+.tools button,.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800;padding:10px 20px}
+input{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+label{display:block;font-weight:600;margin:12px 0 4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.msg{margin:12px 0;color:var(--mute)}
+.overlay{position:fixed;inset:0;background:rgba(10,8,20,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:22px;position:relative}
+.modal h2{font:800 22px/1.2 Unbounded,system-ui,sans-serif;margin:0 32px 4px 0}
+.modal .rank{color:var(--acc);font-weight:800;margin:0 0 14px}
+.modal h3{margin:0 0 8px;font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:600;background:var(--bg);color:var(--ink);text-decoration:none}
+a.chip{border-color:var(--acc);color:var(--acc)}
+a.chip:hover{background:var(--acc);color:#fff}
+.hint{color:var(--mute);font-size:13px;margin:10px 0 0}
+.close{position:absolute;top:12px;right:12px;border:none;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mute)}
+.vrow{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.vrow input:first-child{flex:1 1 130px}
+.vrow input:nth-child(2){flex:2 1 200px}
+.vrow button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;cursor:pointer}
+.edit{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>9-ta panagyrska demon list</h1>
+<p class="sub">Ranking of the hardest levels beaten by our players. Click a level to see who beat it.</p>
+<nav id="nav"></nav>
+<div id="app"></div>
+</main>
+<script>
+(function(){
+/* ===== SETTINGS ===== */
+// Formspree link for submitted records. Example: 'https://formspree.io/f/abcdwxyz'
+var FORM_URL = '';
+// Detected automatically from the address (username.github.io/repo). Fill in by hand for a custom domain:
+var OWNER = '', REPO = '';
+/* ==================== */
+
+var path='levels.json';
+if(!OWNER){OWNER=location.hostname.split('.')[0]}
+if(!REPO){REPO=location.pathname.split('/')[1]||(OWNER+'.github.io')}
+// Each level is [name, [[victorName, videoLink], ...]]
+var levels=[],tab='list',notice='',token=localStorage.getItem('gh_token')||'',busy=false,openIdx=-1,lastFocus=null;
+var app=document.getElementById('app'),nav=document.getElementById('nav');
+var medals=['🥇','🥈','🥉'];
+var aredl={},aredlStatus='loading';
+function key(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
+function pts(l){if(l[2]!==null&&!isNaN(l[2]))return l[2];var p=aredl[key(l[0])];return typeof p==='number'?p:null}
+function fmt(p){return p===null?'no points':(Math.round(p*100)/100)+' pts'}
+function isAdmin(){return !!token}
+function okLink(u){return /^https:\/\/[^\s]+$/i.test(u||'')}
+
+function el(t,a,k){var e=document.createElement(t);for(var x in(a||{})){if(x==='text')e.textContent=a[x];else if(x==='on')for(var y in a.on)e.addEventListener(y,a.on[y]);else e.setAttribute(x,a[x]);}(k||[]).forEach(function(c){e.appendChild(c)});return e}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+// accepts old format ("A / B" string) and new format (array of [name, link])
+function normalize(d){
+  return d.map(function(l){
+    var v=l[1],list;
+    if(Array.isArray(v))list=v.map(function(x){return Array.isArray(x)?[String(x[0]||''),String(x[1]||'')]:[String(x),'']});
+    else list=String(v||'').split('/').map(function(z){return z.trim()}).filter(Boolean).map(function(n){return [n,'']});
+    return [l[0],list,(l[2]===undefined||l[2]===null||l[2]==='')?null:Number(l[2])];
+  });
+}
+function api(method,body){
+  return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+path,{
+    method:method,
+    headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'},
+    body:body?JSON.stringify(body):undefined
+  });
+}
+async function save(){
+  if(busy)return;busy=true;notice='Saving...';render();
+  try{
+    var g=await api('GET');
+    if(!g.ok){throw new Error('No access. Check your token and repo ('+OWNER+'/'+REPO+').')}
+    var gj=await g.json();
+    var txt='[\n'+levels.map(function(l){return JSON.stringify(l)}).join(',\n')+'\n]';
+    var r=await api('PUT',{message:'Update levels',content:b64(txt),sha:gj.sha});
+    if(!r.ok){var ej=await r.json().catch(function(){return{}});throw new Error(ej.message||('Error '+r.status))}
+    notice='Saved! Everyone will see the change in about 1 minute.';
+  }catch(e){notice='Save failed: '+(e.message||e)}
+  busy=false;render();
+}
+function move(i,d){var j=i+d;if(j<0||j>=levels.length)return;var t=levels[i];levels[i]=levels[j];levels[j]=t;save()}
+
+function renderNav(){
+  nav.textContent='';
+  [['list','Ranking'],['players','Leaderboard'],['submit','Submit a record']].forEach(function(t){
+    nav.appendChild(el('button',{text:t[1],'aria-current':tab===t[0],on:{click:function(){tab=t[0];notice='';openIdx=-1;render()}}}));
+  });
+  nav.appendChild(el('button',{class:'adm',text:isAdmin()?'Admin: log out':'Admin',on:{click:function(){
+    if(isAdmin()){localStorage.removeItem('gh_token');token='';notice='Logged out of admin mode.';render();return}
+    var t=prompt('Paste your GitHub token (it is saved only in this browser):');
+    if(t&&t.trim()){token=t.trim();localStorage.setItem('gh_token',token);notice='Admin mode is on.';render()}
+  }}}));
+}
+function openModal(i,btn){openIdx=i;lastFocus=btn;render();var c=document.getElementById('closeBtn');if(c)c.focus()}
+function closeModal(){openIdx=-1;render();if(lastFocus&&document.body.contains(lastFocus))lastFocus.focus()}
+
+function vrow(box,n,u){
+  var ni=el('input',{value:n||'',placeholder:'Victor name','aria-label':'Victor name'});
+  var ui=el('input',{value:u||'',placeholder:'Video link (YouTube / TikTok / Medal)','aria-label':'Video link',type:'url'});
+  var row=el('div',{class:'vrow'},[ni,ui,el('button',{type:'button','aria-label':'Remove victor',text:'✕',on:{click:function(){row.remove()}}})]);
+  box.appendChild(row);return row;
+}
+function modal(){
+  var l=levels[openIdx];if(!l)return null;
+  var v=l[1];
+  var chips=el('div',{class:'chips'},v.length?v.map(function(x){
+    return okLink(x[1])
+      ?el('a',{class:'chip',href:x[1],target:'_blank',rel:'noopener noreferrer',text:x[0]+' ↗'})
+      :el('span',{class:'chip',text:x[0]});
+  }):[el('span',{class:'msg',text:'No victors yet.'})]);
+  var kids=[
+    el('button',{id:'closeBtn',class:'close','aria-label':'Close',text:'×',on:{click:closeModal}}),
+    el('h2',{text:l[0]}),
+    el('p',{class:'rank',text:'Rank #'+(openIdx+1)+' · '+fmt(pts(l))+' for each victor'}),
+    el('h3',{text:'Victors ('+v.length+')'}),chips,
+    el('p',{class:'hint',text:'Click a victor name to watch their clip.'})];
+  if(isAdmin()){
+    var rows=el('div',{});
+    v.forEach(function(x){vrow(rows,x[0],x[1])});
+    var err=el('div',{class:'msg',role:'alert'});
+    var idx=openIdx;
+    kids.push(el('div',{class:'edit'},[el('h3',{text:'Edit victors'}),rows,
+      el('button',{class:'btn',type:'button',text:'+ Add victor',on:{click:function(){vrow(rows,'','').firstChild.focus()}}}),
+      el('button',{class:'btn main',type:'button',style:'margin-left:6px',text:'Save victors',on:{click:function(){
+        var out=[],bad='';
+        Array.prototype.forEach.call(rows.children,function(r){
+          var n=r.children[0].value.trim(),u=r.children[1].value.trim();
+          if(!n)return;
+          if(u&&!okLink(u))bad=n;
+          out.push([n,u]);
+        });
+        if(bad){err.textContent='The link for "'+bad+'" must start with https://';return}
+        levels[idx][1]=out;save();
+      }}}),err]));
+  }
+  var box=el('div',{class:'modal',role:'dialog','aria-modal':'true','aria-label':l[0]},kids);
+  var ov=el('div',{class:'overlay',on:{click:function(e){if(e.target===ov)closeModal()}}},[box]);
+  return ov;
+}
+function viewList(){
+  var f=document.createDocumentFragment();
+  if(isAdmin()){
+    var have=levels.filter(function(l){return pts(l)!==null}).length;
+    f.appendChild(el('p',{class:'msg',text:aredlStatus==='failed'?'Could not load AREDL points automatically. Type points by hand in the "Points" box of each level.':aredlStatus==='loading'?'Loading AREDL points...':'AREDL points found for '+have+' of '+levels.length+' levels. For the rest, type points by hand in the "Points" box.'}));
+    var nn=el('input',{placeholder:'Level name'});
+    f.appendChild(el('div',{class:'card'},[el('b',{text:'New level (added at the end of the ranking)'}),nn,
+      el('button',{class:'btn',style:'margin-top:8px',text:'Add level',on:{click:function(){var n=nn.value.trim();if(!n)return;levels.push([n,[],null]);save()}}}),
+      el('p',{class:'hint',text:'After adding, click the level to add its victors and video links.'})]));
+  }
+  levels.forEach(function(l,i){
+    var row=el('button',{class:'row',type:'button'},[
+      el('div',{class:'pl',text:(i<3?medals[i]+' ':'')+'#'+(i+1)}),
+      el('div',{class:'nm',text:l[0]}),
+      el('div',{class:'arrow',text:fmt(pts(l))+' · Victors ›'})]);
+    row.addEventListener('click',function(){openModal(i,row)});
+    var item=el('div',{class:'item'+(i<3?' top':'')},[row]);
+    if(isAdmin()){
+      var n=el('input',{value:l[0],'aria-label':'Level name'});
+      var pi=el('input',{value:l[2]===null?'':l[2],placeholder:'Points (auto)','aria-label':'Points override',type:'number',step:'any',style:'max-width:130px'});
+      item.appendChild(el('div',{class:'tools'},[n,pi,
+        el('button',{text:'↑','aria-label':'Move up',on:{click:function(){move(i,-1)}}}),
+        el('button',{text:'↓','aria-label':'Move down',on:{click:function(){move(i,1)}}}),
+        el('button',{text:'Save',on:{click:function(){var t=n.value.trim();if(!t)return;levels[i][0]=t;levels[i][2]=pi.value.trim()===''?null:Number(pi.value);save()}}}),
+        el('button',{text:'Delete',on:{click:function(){if(confirm('Delete "'+l[0]+'"?')){levels.splice(i,1);save()}}}})]));
+    }
+    f.appendChild(item);
+  });
+  return f;
+}
+function viewPlayers(){
+  var m={};
+  levels.forEach(function(l){var p=pts(l)||0;l[1].forEach(function(v){var k=v[0].toLowerCase();if(!m[k])m[k]={n:v[0],p:0,c:0};m[k].p+=p;m[k].c++})});
+  var arr=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.p-a.p||b.c-a.c||a.n.localeCompare(b.n)});
+  var f=document.createDocumentFragment();
+  f.appendChild(el('p',{class:'sub',text:'Total points = sum of the AREDL points of every level a player has beaten.'}));
+  if(!arr.length)f.appendChild(el('p',{class:'msg',text:'No players yet.'}));
+  arr.forEach(function(x,i){
+    f.appendChild(el('div',{class:'item'+(i<3?' top':'')},[el('div',{class:'row',style:'cursor:default'},[
+      el('div',{class:'pl',text:(i<3?medals[i]+' ':'')+'#'+(i+1)}),
+      el('div',{class:'nm',text:x.n}),
+      el('div',{class:'arrow',text:(Math.round(x.p*100)/100)+' pts · '+x.c+(x.c===1?' level':' levels')})])]));
+  });
+  return f;
+}
+function viewSubmit(){
+  var p=el('input',{placeholder:'Your nickname'});
+  var s=el('input',{list:'lv',placeholder:'Type a level name'});
+  var dl=el('datalist',{id:'lv'});levels.forEach(function(l){dl.appendChild(el('option',{value:l[0]}))});
+  var u=el('input',{type:'url',placeholder:'https://youtube.com/...'});
+  var m=el('div',{class:'msg',role:'status',text:FORM_URL?'':'Submissions are not set up yet by the admin.'});
+  var b=el('button',{class:'btn main',text:'Submit record',on:{click:async function(){
+    var pv=p.value.trim(),lv=s.value.trim(),uv=u.value.trim();
+    if(!pv||!lv||!okLink(uv)){m.textContent='Fill in your nickname, the level, and a video link (starting with https://).';return}
+    if(!FORM_URL){m.textContent='Submissions are not set up yet by the admin.';return}
+    b.disabled=true;
+    try{
+      var r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({player:pv,level:lv,video:uv})});
+      if(!r.ok)throw new Error('Error '+r.status);
+      m.textContent='Submitted! Your record will be reviewed.';p.value='';s.value='';u.value='';
+    }catch(e){m.textContent='Submit failed: '+(e.message||e)}
+    b.disabled=false;
+  }}});
+  return el('div',{class:'card'},[el('h2',{text:'Submit a record',style:'margin:0'}),
+    el('label',{text:'Player'}),p,el('label',{text:'Level'}),s,dl,el('label',{text:'Video of your completion (YouTube, TikTok or Medal)'}),u,el('div',{style:'margin-top:14px'},[b]),m]);
+}
+function render(){
+  renderNav();app.textContent='';
+  if(notice)app.appendChild(el('p',{class:'msg',role:'alert',text:notice}));
+  app.appendChild(tab==='list'?viewList():tab==='players'?viewPlayers():viewSubmit());
+  if(openIdx>=0&&tab==='list'){var m=modal();if(m)app.appendChild(m)}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openIdx>=0)closeModal()});
+render();
+fetch('https://api.aredl.net/v2/api/aredl/levels').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  var arr=Array.isArray(d)?d:(d&&d.data)||[];
+  arr.forEach(function(x){if(x&&x.name&&typeof x.points==='number')aredl[key(x.name)]=x.points});
+  aredlStatus=Object.keys(aredl).length?'loaded':'failed';render();
+}).catch(function(){aredlStatus='failed';render()});
+fetch('levels.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){levels=normalize(d);render()}).catch(function(){notice='Could not load the list (levels.json).';render()});
+})();
+</script>
+</body>
+</html>

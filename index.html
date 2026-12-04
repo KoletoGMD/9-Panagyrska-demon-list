@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9-ta panagyrska demon list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
+<style>
+:root{
+  --bg:linear-gradient(160deg,#18202e 0%,#1a1d2b 55%,#2b1b24 100%);
+  --bar:#27344a;--panel:#2a3649;--panel2:#223044;--hover:#324158;--line:#3b485e;
+  --ink:#ffffff;--mute:#9eabc0;--acc:#f2506f;--shadow:0 2px 10px rgba(0,0,0,.25);
+}
+:root[data-theme="light"]{
+  --bg:linear-gradient(160deg,#eef1f7 0%,#e9edf6 100%);
+  --bar:#ffffff;--panel:#ffffff;--panel2:#f3f5fa;--hover:#eaeef7;--line:#d9deea;
+  --ink:#1a2233;--mute:#5c6a82;--acc:#e0334f;--shadow:0 2px 10px rgba(30,40,70,.08);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--ink);font:500 15px/1.5 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* top bar */
+.top{background:var(--bar);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)}
+.bar{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:stretch;justify-content:space-between;gap:16px;min-height:62px}
+.brand{display:flex;align-items:center;font-weight:800;font-size:26px;letter-spacing:.04em;color:var(--ink);text-decoration:none;background:none;border:0;padding:0}
+.right{display:flex;align-items:stretch;gap:4px}
+nav{display:flex;align-items:stretch;overflow-x:auto}
+nav button{border:0;background:none;padding:0 18px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+nav button:hover{color:var(--ink);background:var(--hover)}
+nav button[aria-current=true]{color:var(--ink);border-bottom-color:var(--acc);background:rgba(255,255,255,.03)}
+.tools-r{display:flex;align-items:center;gap:8px;margin-left:10px}
+.ibtn{height:38px;min-width:38px;padding:0 14px;border:1px solid var(--line);background:var(--panel2);border-radius:4px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.ibtn:hover{border-color:var(--acc)}
+.ibtn.on{border-color:var(--acc);color:var(--acc)}
+
+main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+.narrow{max-width:860px;margin:0 auto}
+
+/* cards */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow)}
+.pad{padding:20px}
+.searchbox{padding:12px;margin-bottom:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sfield{position:relative;flex:1 1 220px}
+.sfield svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
+input,select{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:11px 12px;width:100%}
+.sfield input{padding-left:38px}
+input::placeholder{color:var(--mute)}
+input:focus,select:focus{border-color:var(--acc)}
+
+/* level cards */
+.lcard{display:flex;gap:26px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px 26px;box-shadow:var(--shadow);transition:border-color .15s,background .15s}
+button.lcard:hover{border-color:var(--acc);background:var(--hover)}
+.thumb{flex:0 0 222px;height:124px;border-radius:2px;overflow:hidden;background:var(--panel2);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.ph{font-weight:800;font-size:44px;color:var(--mute);background:linear-gradient(135deg,var(--panel2),var(--hover))}
+.info{min-width:0}
+.ttl{font-weight:700;font-size:clamp(20px,3vw,27px);line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}
+.by{color:var(--mute);margin:0 0 6px;font-weight:500}
+.by b{color:var(--ink);font-weight:700}
+.pts{color:var(--mute);font-size:14px;font-weight:500}
+.stack{display:flex;flex-direction:column;gap:18px}
+.etools{display:flex;gap:6px;flex-wrap:wrap;margin:-8px 0 0;padding:10px;background:var(--panel2);border:1px solid var(--line);border-top:0}
+.etools input{flex:1 1 180px}
+.sbtn,.btn{border:1px solid var(--line);background:var(--panel2);border-radius:4px;padding:8px 14px;font-weight:700;font-size:13px;letter-spacing:.03em}
+.sbtn:hover,.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;padding:11px 22px;text-transform:uppercase}
+.btn.main:hover{opacity:.9}
+.btn.main:disabled{opacity:.5}
+
+.notice{margin:0 0 18px;padding:12px 16px;border-left:3px solid var(--acc);background:var(--panel);color:var(--mute);font-size:14px;border-radius:2px}
+.empty{color:var(--mute);text-align:center;padding:36px 0}
+h2.t{font-size:clamp(26px,4vw,38px);font-weight:700;margin:0;text-align:center}
+.lead{color:var(--mute);margin:6px 0 0}
+
+/* leaderboard */
+.lb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.lb .box{padding:20px}
+.tabs{display:flex;border:1px solid var(--line);margin:18px 0 0;border-bottom:0}
+.tabs div{flex:1;text-align:center;padding:14px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:3px solid var(--acc);background:var(--panel2)}
+.lbfilter{border:1px solid var(--line);border-bottom:0;padding:12px;display:flex;gap:10px}
+.plist{border:1px solid var(--line);max-height:620px;overflow-y:auto}
+.prow{display:block;width:100%;text-align:left;border:0;background:transparent;padding:16px 18px;border-bottom:1px solid var(--line);}
+.prow:nth-child(odd){background:rgba(255,255,255,.02)}
+.prow:hover,.prow.sel{background:var(--hover)}
+.prow .n{font-weight:700;font-size:16px}
+.prow .p{font-style:italic;color:var(--mute);font-size:14px}
+.pname{font-size:clamp(28px,4vw,40px);font-weight:700;text-align:center;margin:8px 0 18px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--panel2);padding:18px 12px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:700;margin-bottom:6px}
+.stat span{color:var(--acc);font-weight:600}
+.h3{font-size:26px;font-weight:700;text-align:center;margin:30px 0 14px}
+.comp{text-align:center;line-height:2;font-size:14px}
+.comp span{color:var(--mute);font-style:italic}
+.comp span.top{color:var(--ink);font-style:normal;font-weight:700}
+.comp i{color:var(--mute);font-style:normal;margin:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{border:2px solid var(--c,var(--line));border-radius:3px;padding:8px 14px;font-weight:700;font-size:13px;background:transparent;color:var(--ink)}
+.chip.off{opacity:.38}
+.chip small{font-weight:600;color:var(--mute);margin-left:6px}
+.chip.on{background:color-mix(in srgb,var(--c) 18%,transparent)}
+
+/* packs */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.pack{padding:22px;border-top:4px solid var(--c)}
+.pack h3{margin:0;font-size:22px;font-weight:700}
+.pack .bonus{color:var(--c);font-weight:800;font-size:14px;margin:4px 0 14px}
+.pack .lv{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pack .lv span{background:var(--panel2);border:1px solid var(--line);padding:4px 10px;font-size:13px;font-weight:600;border-radius:3px}
+.pack .by{font-size:13px;margin:0}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(5,8,16,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:4px;max-width:500px;width:100%;max-height:86vh;overflow:auto;padding:26px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.modal h2{font-size:24px;font-weight:700;margin:0 38px 8px 0;overflow-wrap:anywhere}
+.modal .sub{color:var(--mute);margin:0 0 20px;font-size:14px}
+.modal h4{margin:0 0 10px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:4px;background:var(--panel2);font-size:20px;line-height:1;color:var(--mute)}
+.close:hover{color:var(--ink);border-color:var(--acc)}
+.vlist{display:flex;flex-direction:column;gap:6px}
+.v{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-weight:700;text-decoration:none;color:var(--ink)}
+a.v:hover{border-color:var(--acc)}
+.v small{font-weight:600;color:var(--acc);font-size:13px}
+.vrow{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.vrow input:first-child{flex:1 1 120px}
+.vrow input:nth-child(2){flex:2 1 180px}
+.edit{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+label{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;letter-spacing:.02em}
+
+footer{background:var(--bar);border-top:1px solid var(--line);padding:26px 20px calc(18px + env(safe-area-inset-bottom,0px))}
+.fin{max-width:1240px;margin:0 auto}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.frow .brand{font-size:22px;display:inline}
+.frow small{color:var(--mute);margin-left:10px;font-weight:600}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.flinks button{border:0;background:none;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:0}
+.flinks button:hover{color:var(--acc)}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;color:var(--mute);font-size:12px}
+
+@media (max-width:900px){
+  .lb{grid-template-columns:1fr}
+  .bar{flex-wrap:wrap;padding:0 12px}
+  .brand{min-height:52px}
+  .right{width:100%;order:3;overflow-x:auto}
+  .tools-r{margin-left:auto}
+  nav button{padding:0 12px;min-height:44px}
+}
+@media (max-width:640px){
+  .lcard{flex-direction:column;align-items:flex-start;gap:14px;padding:16px}
+  .thumb{flex:none;width:100%;height:auto;aspect-ratio:16/9}
+  main{padding:18px 12px 48px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <button class="brand" id="brand" aria-label="Go to the demon list">9PDL</button>
+  <div class="right"><nav id="nav"></nav><div class="tools-r" id="adm"></div></div>
+</div></header>
+<main id="app"></main>
+<footer><div class="fin">
+  <div class="frow"><div><span class="brand">9PDL</span><small>9-ta Panagyrska Demon List</small></div><div class="flinks" id="flinks"></div></div>
+  <div class="fbot"><span>© 2026 9-ta Panagyrska Demon List. Not affiliated with RobTop Games.</span><button class="sbtn" id="totop">↑ Back to top</button></div>
+</div></footer>
+<script>
+(function(){
+/* ===== SETTINGS ===== */
+// Formspree link for submitted records. Example: 'https://formspree.io/f/abcdwxyz'
+var FORM_URL = '';
+// Detected automatically from the address (username.github.io/repo). Fill in by hand for a custom domain:
+var OWNER = '', REPO = '';
+// Points: level #1 gives MAX_POINTS, each next level gives DECAY times the one before it
+var MAX_POINTS = 500, DECAY = 0.96;
+// Level packs (made up): finish ALL levels of a pack to get its bonus points. Edit freely.
+var PACKS = [
+  {id:'apex',  name:'Apex Trio',        color:'#f5a623', bonus:150, levels:['Jesse Pinkman','Yatagarasu','Sonic Wave']},
+  {id:'top10', name:'Top 10 Club',      color:'#e8554e', bonus:200, levels:['Jesse Pinkman','Yatagarasu','Sonic Wave','xo','Stereo Extremeness','Quantum Processing','Auditory Breaker','Hyper Paradox','Blade of Justice','Poltergeist Reborn']},
+  {id:'blood', name:'Blood and Fire',   color:'#c8323c', bonus:90,  levels:['Bloodbath','BROOKLYNBLOODPOP','Heartbeat','Cataclysm','Aftermath']},
+  {id:'wave',  name:'Wave Riders',      color:'#29a8e0', bonus:80,  levels:['Sonic Wave','HyperSonic','Hyper Paradox','Auditory Breaker']},
+  {id:'middle',name:'Middle Ground',    color:'#9b6bff', bonus:70,  levels:['Paund Town','Bxy','Torsion','nowdead','Prizmatic Haze','Vociferous','Conical Depression','Cat Planet']},
+  {id:'meme',  name:'Meme Madness',     color:'#f0c419', bonus:45,  levels:['Tung Tung Sahurcles','Femboy Fantasy','Cat Planet','Hopping Over Puddles','Misty Mountains']},
+  {id:'poltr', name:'Poltergeist Duo',  color:'#ff7ab2', bonus:40,  levels:['Poltergeist Reborn','Poltergeist']},
+  {id:'fresh', name:'Fresh Starters',   color:'#3ecf8e', bonus:50,  levels:['Niwa','Alcatraz','Acu','Sweater Weather','rauchkammer','Thanatophobia','Hallucinate','Poltergeist']}
+];
+/* ==================== */
+
+var path='levels.json';
+if(!OWNER){OWNER=location.hostname.split('.')[0]}
+if(!REPO){REPO=location.pathname.split('/')[1]||(OWNER+'.github.io')}
+// Each level is [name, [[victorName, videoLink], ...], null]
+var levels=[],tab='list',notice='',token=localStorage.getItem('gh_token')||'',busy=false,editMode=false,openIdx=-1,lastFocus=null;
+var q='',pq='',selPlayer='';
+var app=document.getElementById('app'),nav=document.getElementById('nav'),adm=document.getElementById('adm');
+function isAdmin(){return !!token}
+function okLink(u){return /^https:\/\/[^\s]+$/i.test(u||'')}
+function ptsAt(i){return MAX_POINTS*Math.pow(DECAY,i)}
+function p2(p){return (Math.round(p*100)/100).toFixed(2)}
+function vkey(n){return String(n).trim().toLowerCase()}
+function lkey(n){return String(n).toLowerCase().replace(/[^a-z0-9]/g,'')}
+function ytId(u){var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(u||'');return m?m[1]:null}
+function thumbOf(l){for(var i=0;i<l[1].length;i++){var id=ytId(l[1][i][1]);if(id)return 'https://img.youtube.com/vi/'+id+'/mqdefault.jpg'}return null}
+
+function el(t,a,k){var e=document.createElement(t);for(var x in(a||{})){if(x==='text')e.textContent=a[x];else if(x==='on')for(var y in a.on)e.addEventListener(y,a.on[y]);else e.setAttribute(x,a[x]);}(k||[]).forEach(function(c){e.appendChild(c)});return e}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function normalize(d){
+  return d.map(function(l){
+    var v=l[1],list;
+    if(Array.isArray(v))list=v.map(function(x){return Array.isArray(x)?[String(x[0]||''),String(x[1]||'')]:[String(x),'']});
+    else list=String(v||'').split('/').map(function(z){return z.trim()}).filter(Boolean).map(function(n){return [n,'']});
+    return [l[0],list,null];
+  });
+}
+function api(method,body){
+  return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+path,{
+    method:method,
+    headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'},
+    body:body?JSON.stringify(body):undefined
+  });
+}
+async function save(){
+  if(busy)return;busy=true;notice='Saving...';render();
+  try{
+    var g=await api('GET');
+    if(!g.ok){throw new Error('No access. Check your token and repo ('+OWNER+'/'+REPO+').')}
+    var gj=await g.json();
+    var txt='[\n'+levels.map(function(l){return JSON.stringify(l)}).join(',\n')+'\n]';
+    var r=await api('PUT',{message:'Update levels',content:b64(txt),sha:gj.sha});
+    if(!r.ok){var ej=await r.json().catch(function(){return{}});throw new Error(ej.message||('Error '+r.status))}
+    notice='Saved! Everyone will see the change in about 1 minute.';
+  }catch(e){notice='Save failed: '+(e.message||e)}
+  busy=false;render();
+}
+function move(i,d){var j=i+d;if(j<0||j>=levels.length)return;var t=levels[i];levels[i]=levels[j];levels[j]=t;save()}
+
+/* ---- packs + players ---- */
+function packLevelIdx(pack){
+  var out=[];pack.levels.forEach(function(n){var k=lkey(n);for(var i=0;i<levels.length;i++){if(lkey(levels[i][0])===k){out.push(i);break}}});
+  return out;
+}
+function computePlayers(){
+  var m={};
+  levels.forEach(function(l,i){l[1].forEach(function(v){
+    var k=vkey(v[0]);if(!k)return;
+    if(!m[k])m[k]={key:k,n:v[0].trim(),set:{},idx:[]};
+    if(!m[k].set[i]){m[k].set[i]=1;m[k].idx.push(i)}
+  })});
+  var packIdx=PACKS.map(packLevelIdx);
+  var arr=Object.keys(m).map(function(k){
+    var p=m[k];p.idx.sort(function(a,b){return a-b});
+    p.base=p.idx.reduce(function(s,i){return s+ptsAt(i)},0);
+    p.packs=[];p.bonus=0;
+    PACKS.forEach(function(pk,pi){
+      var ix=packIdx[pi],have=ix.filter(function(i){return p.set[i]}).length;
+      var done=ix.length>0&&have===ix.length;
+      p.packs.push({pack:pk,have:have,total:ix.length,done:done});
+      if(done)p.bonus+=pk.bonus;
+    });
+    p.total=p.base+p.bonus;
+    return p;
+  });
+  arr.sort(function(a,b){return b.total-a.total||b.idx.length-a.idx.length||a.n.localeCompare(b.n)});
+  return arr;
+}
+
+/* ---- chrome ---- */
+var TABS=[['list','Demon list'],['players','Leaderboard'],['packs','Packs'],['submit','Submit']];
+function go(t){tab=t;notice='';openIdx=-1;render();window.scrollTo(0,0)}
+function renderNav(){
+  nav.textContent='';
+  TABS.forEach(function(t){nav.appendChild(el('button',{text:t[1],'aria-current':tab===t[0],on:{click:function(){go(t[0])}}}))});
+  adm.textContent='';
+  var theme=document.documentElement.getAttribute('data-theme');
+  adm.appendChild(el('button',{class:'ibtn','aria-label':'Switch light or dark theme',text:theme==='dark'?'☾':'☀',on:{click:function(){
+    var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}render();
+  }}}));
+  if(isAdmin()){
+    adm.appendChild(el('button',{class:'ibtn',text:'Log out',on:{click:function(){localStorage.removeItem('gh_token');token='';editMode=false;notice='Logged out of admin mode.';render()}}}));
+  }else{
+    adm.appendChild(el('button',{class:'ibtn',text:'Admin',on:{click:function(){
+      var t=prompt('Paste your GitHub token (it is saved only in this browser):');
+      if(t&&t.trim()){token=t.trim();localStorage.setItem('gh_token',token);notice='Admin mode is on.';render()}
+    }}}));
+  }
+}
+function renderFooter(){
+  var f=document.getElementById('flinks');f.textContent='';
+  TABS.forEach(function(t){f.appendChild(el('button',{text:t[1],on:{click:function(){go(t[0])}}}))});
+}
+
+/* ---- victors window ---- */
+function openModal(i,btn){openIdx=i;lastFocus=btn;render();var c=document.getElementById('closeBtn');if(c)c.focus()}
+function closeModal(){openIdx=-1;render();if(lastFocus&&document.body.contains(lastFocus))lastFocus.focus()}
+function vrow(box,n,u){
+  var ni=el('input',{value:n||'',placeholder:'Victor name','aria-label':'Victor name'});
+  var ui=el('input',{value:u||'',placeholder:'Video link (YouTube / TikTok / Medal)','aria-label':'Video link',type:'url'});
+  var row=el('div',{class:'vrow'},[ni,ui,el('button',{class:'sbtn',type:'button','aria-label':'Remove victor',text:'✕',on:{click:function(){row.remove()}}})]);
+  box.appendChild(row);return row;
+}
+function modal(){
+  var l=levels[openIdx];if(!l)return null;
+  var v=l[1];
+  var list=el('div',{class:'vlist'},v.length?v.map(function(x){
+    return okLink(x[1])
+      ?el('a',{class:'v',href:x[1],target:'_blank',rel:'noopener noreferrer'},[el('span',{text:x[0]}),el('small',{text:'Watch clip ↗'})])
+      :el('div',{class:'v'},[el('span',{text:x[0]})]);
+  }):[el('p',{class:'notice',text:'No victors yet.'})]);
+  var kids=[
+    el('button',{id:'closeBtn',class:'close','aria-label':'Close',text:'×',on:{click:closeModal}}),
+    el('h2',{text:'#'+(openIdx+1)+' – '+l[0]}),
+    el('p',{class:'sub',text:p2(ptsAt(openIdx))+' points for each victor'}),
+    el('h4',{text:'Victors ('+v.length+')'}),list];
+  if(isAdmin()){
+    var rows=el('div',{});
+    v.forEach(function(x){vrow(rows,x[0],x[1])});
+    var err=el('p',{class:'sub',role:'alert',style:'margin:10px 0 0'});
+    var idx=openIdx;
+    kids.push(el('div',{class:'edit'},[el('h4',{text:'Edit victors'}),rows,
+      el('div',{class:'actions'},[
+        el('button',{class:'btn',type:'button',text:'+ Add victor',on:{click:function(){vrow(rows,'','').firstChild.focus()}}}),
+        el('button',{class:'btn main',type:'button',text:'Save victors',on:{click:function(){
+          var out=[],bad='';
+          Array.prototype.forEach.call(rows.children,function(r){
+            var n=r.children[0].value.trim(),u=r.children[1].value.trim();
+            if(!n)return;
+            if(u&&!okLink(u))bad=n;
+            out.push([n,u]);
+          });
+          if(bad){err.textContent='The link for "'+bad+'" must start with https://';return}
+          levels[idx][1]=out;save();
+        }}})]),err]));
+  }
+  var box=el('div',{class:'modal',role:'dialog','aria-modal':'true','aria-label':l[0]},kids);
+  var ov=el('div',{class:'overlay',on:{click:function(e){if(e.target===ov)closeModal()}}},[box]);
+  return ov;
+}
+
+/* ---- views ---- */
+var SEARCH_SVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+function searchField(ph,val,onInput){
+  var w=el('div',{class:'sfield'});w.innerHTML=SEARCH_SVG;
+  var i=el('input',{type:'search',placeholder:ph,value:val,'aria-label':ph});
+  i.addEventListener('input',function(){onInput(i.value)});w.appendChild(i);return w;
+}
+function viewList(){
+  var f=document.createDocumentFragment();
+  var wrap=el('div',{class:'narrow'});
+  var listBox=el('div',{class:'stack'});
+  var sb=el('div',{class:'box searchbox'});
+  sb.appendChild(searchField('Search levels or victors...',q,function(v){q=v;drawList()}));
+  if(isAdmin())sb.appendChild(el('button',{class:'ibtn'+(editMode?' on':''),text:editMode?'Editing: on':'Edit list','aria-pressed':editMode,on:{click:function(){editMode=!editMode;render()}}}));
+  wrap.appendChild(sb);
+  if(isAdmin()&&editMode){
+    var nn=el('input',{placeholder:'New level name','aria-label':'New level name'});
+    wrap.appendChild(el('div',{class:'box pad',style:'margin-bottom:18px'},[el('h4',{text:'Add a level',style:'margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)'}),nn,
+      el('div',{class:'actions'},[el('button',{class:'btn main',text:'Add level',on:{click:function(){var n=nn.value.trim();if(!n)return;levels.push([n,[],null]);save()}}})])]));
+  }
+  wrap.appendChild(listBox);f.appendChild(wrap);
+  function drawList(){
+    listBox.textContent='';
+    var s=q.trim().toLowerCase(),shown=0;
+    levels.forEach(function(l,i){
+      if(s){
+        var hay=('#'+(i+1)+' '+l[0]+' '+l[1].map(function(v){return v[0]}).join(' ')).toLowerCase();
+        if(hay.indexOf(s)<0)return;
+      }
+      shown++;
+      var th=thumbOf(l),thumb;
+      if(th){
+        thumb=el('div',{class:'thumb'});
+        var img=el('img',{src:th,alt:'',loading:'lazy'});
+        img.addEventListener('error',function(){thumb.className='thumb ph';thumb.textContent='#'+(i+1)});
+        thumb.appendChild(img);
+      }else thumb=el('div',{class:'thumb ph',text:'#'+(i+1)});
+      var names=l[1].map(function(v){return v[0]});
+      var by=names.length?[document.createTextNode('beaten by '),el('b',{text:names.slice(0,3).join(', ')+(names.length>3?' +'+(names.length-3):'')})]:[document.createTextNode('no victors yet')];
+      var card=el('button',{class:'lcard',type:'button'},[thumb,el('div',{class:'info'},[
+        el('h3',{class:'ttl',text:'#'+(i+1)+' – '+l[0]}),el('p',{class:'by'},by),el('div',{class:'pts',text:p2(ptsAt(i))+' points'})])]);
+      card.addEventListener('click',function(){openModal(i,card)});
+      var item=el('div',{},[card]);
+      if(isAdmin()&&editMode){
+        var n=el('input',{value:l[0],'aria-label':'Level name'});
+        item.appendChild(el('div',{class:'etools'},[n,
+          el('button',{class:'sbtn',text:'↑','aria-label':'Move up',on:{click:function(){move(i,-1)}}}),
+          el('button',{class:'sbtn',text:'↓','aria-label':'Move down',on:{click:function(){move(i,1)}}}),
+          el('button',{class:'sbtn',text:'Save name',on:{click:function(){var t=n.value.trim();if(!t)return;levels[i][0]=t;save()}}}),
+          el('button',{class:'sbtn',text:'Delete',on:{click:function(){if(confirm('Delete "'+l[0]+'"?')){levels.splice(i,1);save()}}}})]));
+      }
+      listBox.appendChild(item);
+    });
+    if(!shown)listBox.appendChild(el('p',{class:'empty',text:levels.length?'No levels match your search.':'No levels to show.'}));
+  }
+  drawList();
+  return f;
+}
+function viewPlayers(){
+  var players=computePlayers();
+  var f=document.createDocumentFragment();
+  if(!players.length){f.appendChild(el('p',{class:'empty',text:'No players yet.'}));return f}
+  if(!selPlayer||!players.some(function(p){return p.key===selPlayer}))selPlayer=players[0].key;
+  var left=el('div',{class:'box'},[el('h2',{class:'t',text:'Leaderboard'}),el('div',{class:'tabs'},[el('div',{text:'Players'})])]);
+  var filt=el('div',{class:'lbfilter'});
+  var plist=el('div',{class:'plist'});
+  var right=el('div',{class:'box'});
+  filt.appendChild(searchField('Search for player...',pq,function(v){pq=v;drawRows()}));
+  function drawRows(){
+    plist.textContent='';var s=pq.trim().toLowerCase(),c=0;
+    players.forEach(function(p,i){
+      if(s&&p.n.toLowerCase().indexOf(s)<0)return;c++;
+      var r=el('button',{class:'prow'+(p.key===selPlayer?' sel':''),type:'button'},[el('div',{class:'n',text:'#'+(i+1)+' - '+p.n}),el('div',{class:'p',text:p2(p.total)})]);
+      r.addEventListener('click',function(){selPlayer=p.key;drawRows();drawDetail()});
+      plist.appendChild(r);
+    });
+    if(!c)plist.appendChild(el('p',{class:'empty',text:'No players found.'}));
+  }
+  function drawDetail(){
+    right.textContent='';
+    var idx=0,p=players.filter(function(x,i){if(x.key===selPlayer){idx=i;return true}return false})[0];
+    if(!p)return;
+    var hardest=levels[p.idx[0]][0];
+    right.appendChild(el('div',{class:'pname',text:p.n}));
+    right.appendChild(el('div',{class:'stats'},[
+      el('div',{class:'stat'},[el('b',{text:'Rank:'}),el('span',{text:'#'+(idx+1)})]),
+      el('div',{class:'stat'},[el('b',{text:'Completions:'}),el('span',{text:String(p.idx.length)})]),
+      el('div',{class:'stat'},[el('b',{text:'Hardest Demon:'}),el('span',{text:hardest})]),
+      el('div',{class:'stat'},[el('b',{text:'Points:'}),el('span',{text:p2(p.total)})])]));
+    right.appendChild(el('p',{class:'lead',style:'text-align:center;font-size:13px;margin-top:10px',text:'Levels '+p2(p.base)+' + packs '+p2(p.bonus)}));
+    right.appendChild(el('div',{class:'h3',text:'Completions'}));
+    var comp=el('div',{class:'comp'});
+    p.idx.forEach(function(i,k){
+      if(k)comp.appendChild(el('i',{text:'-'}));
+      comp.appendChild(el('span',{class:i<3?'top':'',text:levels[i][0]}));
+    });
+    right.appendChild(comp);
+    right.appendChild(el('div',{class:'h3',text:'Level Packs'}));
+    var chips=el('div',{class:'chips'});
+    p.packs.slice().sort(function(a,b){return (b.done-a.done)||(b.have/Math.max(b.total,1)-a.have/Math.max(a.total,1))}).forEach(function(x){
+      chips.appendChild(el('div',{class:'chip '+(x.done?'on':'off'),style:'--c:'+x.pack.color,title:x.done?'Completed: +'+x.pack.bonus+' points':'Not completed yet'},[
+        document.createTextNode(x.pack.name),el('small',{text:x.done?'+'+x.pack.bonus:x.have+'/'+x.total})]));
+    });
+    right.appendChild(chips);
+  }
+  left.appendChild(filt);left.appendChild(plist);
+  drawRows();drawDetail();
+  f.appendChild(el('div',{class:'lb'},[left,right]));
+  return f;
+}
+function viewPacks(){
+  var players=computePlayers();
+  var f=document.createDocumentFragment();
+  f.appendChild(el('h2',{class:'t',text:'Level Packs'}));
+  f.appendChild(el('p',{class:'lead',style:'text-align:center;margin:6px 0 24px',text:'Beat every level in a pack to earn its bonus points on the leaderboard.'}));
+  var g=el('div',{class:'pgrid'});
+  PACKS.forEach(function(pk,pi){
+    var ix=packLevelIdx(pk);
+    var done=players.filter(function(p){return p.packs[pi].done}).map(function(p){return p.n});
+    g.appendChild(el('div',{class:'box pack',style:'--c:'+pk.color},[
+      el('h3',{text:pk.name}),
+      el('div',{class:'bonus',text:'+'+pk.bonus+' points · '+ix.length+(ix.length===1?' level':' levels')}),
+      el('div',{class:'lv'},ix.map(function(i){return el('span',{text:'#'+(i+1)+' '+levels[i][0]})})),
+      el('p',{class:'by'},[document.createTextNode('Completed by: '),el('b',{text:done.length?done.join(', '):'nobody yet'})])]));
+  });
+  f.appendChild(g);
+  return f;
+}
+function viewSubmit(){
+  var p=el('input',{placeholder:'Your nickname'});
+  var s=el('input',{list:'lv',placeholder:'Type a level name'});
+  var dl=el('datalist',{id:'lv'});levels.forEach(function(l){dl.appendChild(el('option',{value:l[0]}))});
+  var u=el('input',{type:'url',placeholder:'https://youtube.com/...'});
+  var m=el('p',{class:'lead',role:'status',style:'margin:14px 0 0',text:FORM_URL?'':'Submissions are not set up yet by the admin.'});
+  var b=el('button',{class:'btn main',text:'Submit record',on:{click:async function(){
+    var pv=p.value.trim(),lv=s.value.trim(),uv=u.value.trim();
+    if(!pv||!lv||!okLink(uv)){m.textContent='Fill in your nickname, the level, and a video link (starting with https://).';return}
+    if(!FORM_URL){m.textContent='Submissions are not set up yet by the admin.';return}
+    b.disabled=true;
+    try{
+      var r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({player:pv,level:lv,video:uv})});
+      if(!r.ok)throw new Error('Error '+r.status);
+      m.textContent='Submitted! Your record will be reviewed.';p.value='';s.value='';u.value='';
+    }catch(e){m.textContent='Submit failed: '+(e.message||e)}
+    b.disabled=false;
+  }}});
+  return el('div',{class:'narrow'},[el('div',{class:'box pad'},[el('h2',{class:'t',style:'text-align:left;font-size:28px',text:'Submit a record'}),
+    el('p',{class:'lead',text:'Send us your completion and we will review it.'}),
+    el('label',{text:'Player'}),p,el('label',{text:'Level'}),s,dl,el('label',{text:'Video of your completion (YouTube, TikTok or Medal)'}),u,el('div',{class:'actions',style:'margin-top:20px'},[b]),m])]);
+}
+function render(){
+  renderNav();renderFooter();app.textContent='';
+  if(notice)app.appendChild(el('div',{class:'notice narrow',role:'alert',text:notice}));
+  app.appendChild(tab==='list'?viewList():tab==='players'?viewPlayers():tab==='packs'?viewPacks():viewSubmit());
+  if(openIdx>=0&&tab==='list'){var m=modal();if(m)app.appendChild(m)}
+}
+try{var th=localStorage.getItem('theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th)}catch(e){}
+document.getElementById('brand').addEventListener('click',function(){go('list')});
+document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openIdx>=0)closeModal()});
+render();
+fetch('levels.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){levels=normalize(d);render()}).catch(function(){notice='Could not load the list (levels.json).';render()});
+})();
+</script>
+</body>
+</html>

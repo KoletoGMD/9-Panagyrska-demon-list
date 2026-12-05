@@ -1,6 +1,5 @@
 [
 {"id":"apex","name":"Apex Trio","color":"#f5a623","bonus":150,"levels":["Jesse Pinkman","Yatagarasu","Sonic Wave"]},
-{"id":"top10","name":"Top 10 Club","color":"#e8554e","bonus":200,"levels":["Jesse Pinkman","Yatagarasu","Sonic Wave","xo","Stereo Extremeness","Quantum Processing","Auditory Breaker","Hyper Paradox","Blade of Justice","Poltergeist Reborn"]},
 {"id":"wave","name":"Wave Carried Pack II","color":"#29a8e0","bonus":80,"levels":["Sonic Wave","Auditory Breaker","Hyper Paradox","Poltergeist Reborn"]},
 {"id":"middle","name":"Apocalyptic Trilogy","color":"#9b6bff","bonus":70,"levels":["Aftermath","Bloodbath","Cataclysm"]},
 {"id":"poltr","name":"Wave Carried Pack I","color":"#ff7ab2","bonus":40,"levels":["Cat Planet","Femboy Fantasy","rauchkammer","Poltergeist"]},

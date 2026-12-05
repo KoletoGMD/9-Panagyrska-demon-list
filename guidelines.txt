@@ -16,3 +16,7 @@
 - Challenges are ranked by difficulty, hardest first, the same way as the demon list.
 - The same video proof rules apply: the whole run, with clicks.
 - Rated Extreme Demons go on the demon list, not on the challenge list.
+
+# Opinion Banned People
+- Zayo
+- Magic Bob4o

@@ -243,7 +243,7 @@ if(!REPO){REPO=location.pathname.split('/')[1]||(OWNER+'.github.io')}
 // Each level is [name, [[victorName, videoLink], ...], null]
 var lists={d:[],c:[]},levels=lists.d,listFile='levels.json',lbMode='demons',tab='list',notice='',token=localStorage.getItem('gh_token')||'',busy=false,editMode=false,openIdx=-1,lastFocus=null,dragFrom=-1;
 var q='',pq='',selPlayer='';
-var mobilePlayers={};
+var mobilePlayers={},thumbCache={},pend={};
 var packs=JSON.parse(JSON.stringify(DEFAULT_PACKS)),editPacks=false;
 var guides=DEFAULT_GUIDES,editGuides=false;
 var app=document.getElementById('app'),nav=document.getElementById('nav'),adm=document.getElementById('adm');
@@ -255,7 +255,7 @@ function p2(p){return (Math.round(p*100)/100).toFixed(2)}
 function vkey(n){return String(n).trim().toLowerCase()}
 function lkey(n){return String(n).toLowerCase().replace(/[^a-z0-9]/g,'')}
 function ytId(u){var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(u||'');return m?m[1]:null}
-function thumbOf(l){if(l[2]&&okThumb(l[2]))return l[2];for(var i=0;i<l[1].length;i++){var id=ytId(l[1][i][1]);if(id)return 'https://img.youtube.com/vi/'+id+'/mqdefault.jpg'}return null}
+function thumbOf(l){if(l[2]&&thumbCache[l[2]])return thumbCache[l[2]];if(l[2]&&okThumb(l[2]))return l[2];for(var i=0;i<l[1].length;i++){var id=ytId(l[1][i][1]);if(id)return 'https://img.youtube.com/vi/'+id+'/mqdefault.jpg'}return null}
 
 function el(t,a,k){var e=document.createElement(t);for(var x in(a||{})){if(x==='text')e.textContent=a[x];else if(x==='on')for(var y in a.on)e.addEventListener(y,a.on[y]);else e.setAttribute(x,a[x]);}(k||[]).forEach(function(c){e.appendChild(c)});return e}
 function b64(s){return btoa(unescape(encodeURIComponent(s)))}
@@ -316,8 +316,8 @@ function resizeImage(file,cb){
     var im=new Image();
     im.onload=function(){
       var w=Math.min(640,im.width),h=Math.round(im.height*w/im.width);
-      var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
-      cb(c.toDataURL('image/jpeg',0.85).split(',')[1]);
+      var c=document.createElement('canvas');c.width=w;c.height=h;var cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);
+      var du=c.toDataURL('image/jpeg',0.85);cb(du.split(',')[1],du);
     };
     im.onerror=function(){cb(null)};
     im.src=r.result;
@@ -413,7 +413,7 @@ function modal(){
     el('h2',{text:'#'+(openIdx+1)+' '+l[0]}),
     el('p',{class:'sub',text:p2(ptsAt(openIdx))+' points for each victor'})];
   var mth=thumbOf(l);
-  if(mth){var mi=el('img',{class:'mthumb',src:mth,alt:''});mi.addEventListener('error',function(){mi.remove()});kids.push(mi)}
+  if(mth){var mi=el('img',{class:'mthumb',src:mth,alt:'',referrerpolicy:'no-referrer'});mi.addEventListener('error',function(){mi.remove()});kids.push(mi)}
   kids.push(el('h4',{text:'Victors ('+v.length+')'}),list);
   if(isAdmin()){
     var rows=el('div',{});
@@ -422,14 +422,21 @@ function modal(){
     var idx=openIdx;
     var thumbIn=el('input',{type:'url',value:l[2]&&/^https:/i.test(l[2])?l[2]:'',placeholder:'Image link (https://...)','aria-label':'Thumbnail image link'});
     var fileIn=el('input',{type:'file',accept:'image/*','aria-label':'Upload a thumbnail image',style:'margin-top:8px'});
-    var pending=null,fnote=el('p',{class:'hint',text:l[2]&&!/^https:/i.test(l[2])?'This level uses an uploaded thumbnail.':''});
+    var pkey=listFile+':'+idx,reading=false;
+    var pending=pend[pkey]?pend[pkey].b:null;
+    var prev=el('img',{class:'mthumb',alt:'',referrerpolicy:'no-referrer',style:'display:none;margin:10px 0 0'});
+    function showPrev(u){if(u){prev.src=u;prev.style.display='block'}else prev.style.display='none'}
+    prev.addEventListener('error',function(){prev.style.display='none';fnote.textContent='That image link could not be loaded.'});
+    var fnote=el('p',{class:'hint',text:pending?'Image ready. Click Save to upload it.':(l[2]&&!/^https:/i.test(l[2])?'This level uses an uploaded thumbnail.':'')});
+    if(pending)showPrev(pend[pkey].d);
+    thumbIn.addEventListener('input',function(){var v=thumbIn.value.trim();if(/^https:\/\/[^\s]+$/i.test(v)){fnote.textContent='';showPrev(v)}else if(!pending)showPrev('')});
     fileIn.addEventListener('change',function(){
       var fl=fileIn.files&&fileIn.files[0];if(!fl)return;
-      fnote.textContent='Reading image...';
-      resizeImage(fl,function(b){pending=b;fnote.textContent=b?'Image ready. Click Save to upload it.':'Could not read that image.'});
+      reading=true;pending=null;delete pend[pkey];fnote.textContent='Reading image...';
+      resizeImage(fl,function(b,d){reading=false;pending=b;if(b){pend[pkey]={b:b,d:d};showPrev(d)}fnote.textContent=b?'Image ready. Click Save to upload it.':'Could not read that image. Try a JPG or PNG.'});
     });
     kids.push(el('div',{class:'edit'},[el('h4',{text:'Edit thumbnail'}),
-      el('p',{class:'hint',style:'margin:0 0 8px',text:'Paste an image link or upload a picture. Without one, the thumbnail comes from a YouTube link.'}),thumbIn,fileIn,fnote,
+      el('p',{class:'hint',style:'margin:0 0 8px',text:'Paste an image link or upload a picture. Without one, the thumbnail comes from a YouTube link.'}),thumbIn,fileIn,fnote,prev,
       el('button',{class:'sbtn del',type:'button',text:'Remove thumbnail',on:{click:function(){levels[idx][2]=null;save()}}})]));
     kids.push(el('div',{class:'edit'},[el('h4',{text:'Edit victors'}),rows,
       el('div',{class:'actions'},[
@@ -443,11 +450,12 @@ function modal(){
             var vv=[n,u];if(r.querySelector('input[type=checkbox]').checked)vv.push(true);out.push(vv);
           });
           if(bad){err.textContent='The link for "'+bad+'" must start with https://';return}
+          if(reading){err.textContent='Wait a second, the image is still being read.';return}
           var tv=thumbIn.value.trim();
           if(tv&&!/^https:\/\/[^\s]+$/i.test(tv)){err.textContent='The thumbnail link must start with https://';return}
           levels[idx][1]=out;
           var files=[];
-          if(pending){var tp='thumbs/'+(lkey(levels[idx][0]).slice(0,24)||'level')+'-'+Date.now().toString(36)+'.jpg';files.push([tp,pending,true]);levels[idx][2]=tp}
+          if(pending){var tp='thumbs/'+(lkey(levels[idx][0]).slice(0,24)||'level')+'-'+Date.now().toString(36)+'.jpg';files.push([tp,pending,true]);levels[idx][2]=tp;thumbCache[tp]='data:image/jpeg;base64,'+pending;delete pend[pkey]}
           else if(tv||!(levels[idx][2]&&!/^https:/i.test(levels[idx][2])))levels[idx][2]=tv||null;
           files.push([listFile,levelsText()]);
           saveFiles(files);
@@ -494,7 +502,7 @@ function viewList(){
       var by=names.length?[document.createTextNode('beaten by '),el('b',{text:names.slice(0,3).join(', ')+(names.length>3?' +'+(names.length-3):'')})]:[document.createTextNode('no victors yet')];
       var th=thumbOf(l),thumb=el('div',{class:'thumb'});
       if(th){
-        var img=el('img',{src:th,alt:'',loading:'lazy'});
+        var img=el('img',{src:th,alt:'',loading:'lazy',referrerpolicy:'no-referrer'});
         img.addEventListener('error',function(){thumb.textContent='';thumb.className='thumb ph';thumb.textContent='#'+(i+1)});
         thumb.appendChild(img);
       }else{thumb.className='thumb ph';thumb.textContent='#'+(i+1)}

@@ -153,7 +153,10 @@ select{appearance:auto}
 .v{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-weight:600;text-decoration:none;color:var(--ink)}
 a.v:hover{border-color:var(--acc)}
 .v small{font-weight:600;color:var(--acc);font-size:13px}
-.vrow{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.mob{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 8px;margin-left:8px;white-space:nowrap;vertical-align:middle}
+.mobtog{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.mobtog input{width:auto;padding:0;margin:0}
+.vrow{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
 .vrow input:first-child{flex:1 1 120px}
 .vrow input:nth-child(2){flex:2 1 180px}
 .edit{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
@@ -198,7 +201,7 @@ var FORM_URL = '';
 // Detected automatically from the address (username.github.io/repo). Fill in by hand for a custom domain:
 var OWNER = '', REPO = '';
 // Points: level #1 gives MAX_POINTS, each next level gives DECAY times the one before it
-var MAX_POINTS = 500, DECAY = 0.96;
+var MAX_POINTS = 300, DECAY = 0.96;
 // Default level packs (made up). Admins can edit packs on the site (Packs tab > Edit packs).
 // Once saved, packs live in packs.json and this list is only used when packs.json is missing.
 var DEFAULT_PACKS = [
@@ -240,6 +243,7 @@ if(!REPO){REPO=location.pathname.split('/')[1]||(OWNER+'.github.io')}
 // Each level is [name, [[victorName, videoLink], ...], null]
 var lists={d:[],c:[]},levels=lists.d,listFile='levels.json',lbMode='demons',tab='list',notice='',token=localStorage.getItem('gh_token')||'',busy=false,editMode=false,openIdx=-1,lastFocus=null,dragFrom=-1;
 var q='',pq='',selPlayer='';
+var mobilePlayers={};
 var packs=JSON.parse(JSON.stringify(DEFAULT_PACKS)),editPacks=false;
 var guides=DEFAULT_GUIDES,editGuides=false;
 var app=document.getElementById('app'),nav=document.getElementById('nav'),adm=document.getElementById('adm');
@@ -258,7 +262,7 @@ function b64(s){return btoa(unescape(encodeURIComponent(s)))}
 function normalize(d){
   return d.map(function(l){
     var v=l[1],list;
-    if(Array.isArray(v))list=v.map(function(x){return Array.isArray(x)?[String(x[0]||''),String(x[1]||'')]:[String(x),'']});
+    if(Array.isArray(v))list=v.map(function(x){if(!Array.isArray(x))return [String(x),''];var r=[String(x[0]||''),String(x[1]||'')];if(x[2])r.push(true);return r});
     else list=String(v||'').split('/').map(function(z){return z.trim()}).filter(Boolean).map(function(n){return [n,'']});
     return [l[0],list,(typeof l[2]==='string'&&okThumb(l[2]))?l[2]:null];
   });
@@ -298,6 +302,8 @@ async function saveFiles(files){
   busy=false;render();
 }
 function save(){return saveFiles([[listFile,levelsText()]])}
+function playersText(){return JSON.stringify({mobile:Object.keys(mobilePlayers).map(function(k){return mobilePlayers[k]})},null,1)}
+function savePlayers(){return saveFiles([['players.json',playersText()]])}
 function savePacks(){return saveFiles([['packs.json',packsText()]])}
 function renameInPacks(oldN,newN){
   var changed=false;
@@ -335,8 +341,9 @@ function computePlayers(usePacks){
   var m={};
   levels.forEach(function(l,i){l[1].forEach(function(v){
     var k=vkey(v[0]);if(!k)return;
-    if(!m[k])m[k]={key:k,n:v[0].trim(),set:{},idx:[]};
+    if(!m[k])m[k]={key:k,n:v[0].trim(),set:{},idx:[],mob:{}};
     if(!m[k].set[i]){m[k].set[i]=1;m[k].idx.push(i)}
+    if(v[2])m[k].mob[i]=1;
   })});
   var packIdx=pk0.map(packLevelIdx);
   var arr=Object.keys(m).map(function(k){
@@ -385,10 +392,12 @@ function renderFooter(){
 /* ---- victors window ---- */
 function openModal(i,btn){openIdx=i;lastFocus=btn;render();var c=document.getElementById('closeBtn');if(c)c.focus()}
 function closeModal(){openIdx=-1;render();if(lastFocus&&document.body.contains(lastFocus))lastFocus.focus()}
-function vrow(box,n,u){
+function vrow(box,n,u,mb){
   var ni=el('input',{value:n||'',placeholder:'Victor name','aria-label':'Victor name'});
   var ui=el('input',{value:u||'',placeholder:'Video link (YouTube / TikTok / Medal)','aria-label':'Video link',type:'url'});
-  var row=el('div',{class:'vrow'},[ni,ui,el('button',{class:'sbtn',type:'button','aria-label':'Remove victor',text:'✕',on:{click:function(){row.remove()}}})]);
+  var cb=el('input',{type:'checkbox','aria-label':'Completed on mobile'});cb.checked=!!mb;
+  var mt=el('label',{class:'mobtog',title:'This completion was done on mobile'},[cb,document.createTextNode('📱 Mobile')]);
+  var row=el('div',{class:'vrow'},[ni,ui,mt,el('button',{class:'sbtn',type:'button','aria-label':'Remove victor',text:'✕',on:{click:function(){row.remove()}}})]);
   box.appendChild(row);return row;
 }
 function modal(){
@@ -396,8 +405,8 @@ function modal(){
   var v=l[1];
   var list=el('div',{class:'vlist'},v.length?v.map(function(x){
     return okLink(x[1])
-      ?el('a',{class:'v',href:x[1],target:'_blank',rel:'noopener noreferrer'},[el('span',{text:x[0]}),el('small',{text:'Watch clip ↗'})])
-      :el('div',{class:'v'},[el('span',{text:x[0]})]);
+      ?el('a',{class:'v',href:x[1],target:'_blank',rel:'noopener noreferrer'},[el('span',{},[document.createTextNode(x[0])].concat(x[2]?[el('span',{class:'mob',text:'📱 Mobile'})]:[])),el('small',{text:'Watch clip ↗'})])
+      :el('div',{class:'v'},[el('span',{},[document.createTextNode(x[0])].concat(x[2]?[el('span',{class:'mob',text:'📱 Mobile'})]:[]))]);
   }):[el('p',{class:'hint',text:'No victors yet.'})]);
   var kids=[
     el('button',{id:'closeBtn',class:'close','aria-label':'Close',text:'×',on:{click:closeModal}}),
@@ -408,7 +417,7 @@ function modal(){
   kids.push(el('h4',{text:'Victors ('+v.length+')'}),list);
   if(isAdmin()){
     var rows=el('div',{});
-    v.forEach(function(x){vrow(rows,x[0],x[1])});
+    v.forEach(function(x){vrow(rows,x[0],x[1],x[2])});
     var err=el('p',{class:'hint',role:'alert'});
     var idx=openIdx;
     var thumbIn=el('input',{type:'url',value:l[2]&&/^https:/i.test(l[2])?l[2]:'',placeholder:'Image link (https://...)','aria-label':'Thumbnail image link'});
@@ -431,7 +440,7 @@ function modal(){
             var n=r.children[0].value.trim(),u=r.children[1].value.trim();
             if(!n)return;
             if(u&&!okLink(u))bad=n;
-            out.push([n,u]);
+            var vv=[n,u];if(r.querySelector('input[type=checkbox]').checked)vv.push(true);out.push(vv);
           });
           if(bad){err.textContent='The link for "'+bad+'" must start with https://';return}
           var tv=thumbIn.value.trim();
@@ -534,7 +543,7 @@ function viewPlayers(){
     plist.textContent='';var s=pq.trim().toLowerCase(),c=0;
     players.forEach(function(p,i){
       if(s&&p.n.toLowerCase().indexOf(s)<0)return;c++;
-      var r=el('button',{class:'prow'+(p.key===selPlayer?' sel':''),type:'button'},[el('span',{class:'no',text:'#'+(i+1)}),el('span',{class:'n',text:p.n}),el('span',{class:'p',text:p2(p.total)})]);
+      var r=el('button',{class:'prow'+(p.key===selPlayer?' sel':''),type:'button'},[el('span',{class:'no',text:'#'+(i+1)}),el('span',{class:'n'},[document.createTextNode(p.n)].concat(mobilePlayers[p.key]?[el('span',{class:'mob',text:'📱'})]:[])),el('span',{class:'p',text:p2(p.total)})]);
       r.addEventListener('click',function(){selPlayer=p.key;drawRows();drawDetail()});
       plist.appendChild(r);
     });
@@ -544,7 +553,11 @@ function viewPlayers(){
     right.textContent='';
     var idx=0,p=players.filter(function(x,i){if(x.key===selPlayer){idx=i;return true}return false})[0];
     if(!p)return;
-    right.appendChild(el('div',{class:'pname',text:p.n}));
+    right.appendChild(el('div',{class:'pname'},[document.createTextNode(p.n)].concat(mobilePlayers[p.key]?[el('span',{class:'mob',text:'📱 Mobile player'})]:[])));
+    if(isAdmin()){
+      var pm=!!mobilePlayers[p.key];
+      right.appendChild(el('div',{style:'text-align:center;margin:-8px 0 16px'},[el('button',{class:'ibtn'+(pm?' on':''),type:'button','aria-pressed':pm,text:pm?'📱 Mobile player: on':'📱 Mobile player: off',on:{click:function(){if(mobilePlayers[p.key])delete mobilePlayers[p.key];else mobilePlayers[p.key]=p.n;savePlayers()}}})]));
+    }
     right.appendChild(el('div',{class:'stats'},[
       el('div',{class:'stat'},[el('small',{text:'Rank'}),el('b',{text:'#'+(idx+1)})]),
       el('div',{class:'stat'},[el('small',{text:'Completions'}),el('b',{text:String(p.idx.length)})]),
@@ -555,9 +568,10 @@ function viewPlayers(){
     var comp=el('div',{class:'comp'});
     p.idx.forEach(function(i,k){
       if(k)comp.appendChild(el('i',{text:'•'}));
-      comp.appendChild(el('span',{class:i<3?'top':'',text:levels[i][0]}));
+      comp.appendChild(el('span',{class:i<3?'top':'',text:levels[i][0]+(p.mob[i]?' 📱':''),title:p.mob[i]?'Completed on mobile':''}));
     });
     right.appendChild(comp);
+    if(Object.keys(p.mob).length)right.appendChild(el('p',{class:'hint',style:'text-align:center',text:'📱 = completed on mobile'}));
     if(lbMode!=='demons')return;
     right.appendChild(el('div',{class:'h3',text:'Level packs'}));
     var chips=el('div',{class:'chips'});
@@ -713,6 +727,7 @@ document.getElementById('totop').addEventListener('click',function(){window.scro
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openIdx>=0)closeModal()});
 render();
 fetch('packs.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(Array.isArray(d)){packs=normPacks(d);render()}}).catch(function(){});
+fetch('players.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var o={};((d&&d.mobile)||[]).forEach(function(n){o[vkey(n)]=String(n)});mobilePlayers=o;render()}).catch(function(){});
 fetch('guidelines.txt?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.trim()&&!/^\s*<!doctype html/i.test(t)){guides=t;render()}}).catch(function(){});
 fetch('levels.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){lists.d=normalize(d);render()}).catch(function(){notice='Could not load the list (levels.json).';render()});
 fetch('challenges.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(Array.isArray(d)){lists.c=normalize(d);render()}}).catch(function(){});

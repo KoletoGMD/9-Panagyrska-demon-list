@@ -1,10 +1,10 @@
 [
-{"id": "apex", "name": "Apex Trio", "color": "#f5a623", "bonus": 150, "levels": ["Jesse Pinkman", "Yatagarasu", "Sonic Wave"]},
-{"id": "top10", "name": "Top 10 Club", "color": "#e8554e", "bonus": 200, "levels": ["Jesse Pinkman", "Yatagarasu", "Sonic Wave", "xo", "Stereo Extremeness", "Quantum Processing", "Auditory Breaker", "Hyper Paradox", "Blade of Justice", "Poltergeist Reborn"]},
-{"id": "blood", "name": "Blood and Fire", "color": "#c8323c", "bonus": 90, "levels": ["Bloodbath", "BROOKLYNBLOODPOP", "Heartbeat", "Cataclysm", "Aftermath"]},
-{"id": "wave", "name": "Wave Riders", "color": "#29a8e0", "bonus": 80, "levels": ["Sonic Wave", "HyperSonic", "Hyper Paradox", "Auditory Breaker"]},
-{"id": "middle", "name": "Middle Ground", "color": "#9b6bff", "bonus": 70, "levels": ["Paund Town", "Bxy", "Torsion", "nowdead", "Prizmatic Haze", "Vociferous", "Conical Depression", "Cat Planet"]},
-{"id": "meme", "name": "Meme Madness", "color": "#f0c419", "bonus": 45, "levels": ["Tung Tung Sahurcles", "Femboy Fantasy", "Cat Planet", "Hopping Over Puddles", "Misty Mountains"]},
-{"id": "poltr", "name": "Poltergeist Duo", "color": "#ff7ab2", "bonus": 40, "levels": ["Poltergeist Reborn", "Poltergeist"]},
-{"id": "fresh", "name": "Fresh Starters", "color": "#3ecf8e", "bonus": 50, "levels": ["Niwa", "Alcatraz", "Acu", "Sweater Weather", "rauchkammer", "Thanatophobia", "Hallucinate", "Poltergeist"]}
+{"id":"apex","name":"Apex Trio","color":"#f5a623","bonus":150,"levels":["Jesse Pinkman","Yatagarasu","Sonic Wave"]},
+{"id":"top10","name":"Top 10 Club","color":"#e8554e","bonus":200,"levels":["Jesse Pinkman","Yatagarasu","Sonic Wave","xo","Stereo Extremeness","Quantum Processing","Auditory Breaker","Hyper Paradox","Blade of Justice","Poltergeist Reborn"]},
+{"id":"blood","name":"Blood and Fire","color":"#c8323c","bonus":90,"levels":["Bloodbath","BROOKLYNBLOODPOP","Heartbeat","Cataclysm","Aftermath"]},
+{"id":"wave","name":"Wave Riders","color":"#29a8e0","bonus":80,"levels":["Sonic Wave","Auditory Breaker","Hyper Paradox","Poltergeist Reborn"]},
+{"id":"middle","name":"Middle Ground","color":"#9b6bff","bonus":70,"levels":["Paund Town","Bxy","Torsion","nowdead","Prizmatic Haze","Vociferous","Conical Depression","Cat Planet"]},
+{"id":"meme","name":"Meme Madness","color":"#f0c419","bonus":45,"levels":["Tung Tung Sahurcles","Femboy Fantasy","Cat Planet","Hopping Over Puddles","Misty Mountains"]},
+{"id":"poltr","name":"Poltergeist Duo","color":"#ff7ab2","bonus":40,"levels":["Poltergeist Reborn","Poltergeist"]},
+{"id":"fresh","name":"Fresh Starters","color":"#3ecf8e","bonus":50,"levels":["Niwa","Alcatraz","Acu","Sweater Weather","rauchkammer","Thanatophobia","Hallucinate","Poltergeist"]}
 ]

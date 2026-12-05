@@ -47,7 +47,7 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:30px 20px 60px}
 
 .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 .pad{padding:22px}
-.searchbox{padding:10px;margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.searchbox{padding:10px;margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:calc(var(--hh,60px) + 10px);z-index:30}
 .sfield{position:relative;flex:1 1 220px}
 .sfield svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
 input,select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;width:100%}
@@ -249,6 +249,9 @@ var guides=DEFAULT_GUIDES,editGuides=false;
 var app=document.getElementById('app'),nav=document.getElementById('nav'),adm=document.getElementById('adm');
 function isAdmin(){return !!token}
 function okLink(u){return /^https:\/\/[^\s]+$/i.test(u||'')}
+var MAX_VIDEO_MB=40;
+function okVid(u){return /^videos\/[\w.\-]+$/i.test(u||'')}
+function readB64(file){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||null)};r.onerror=function(){res(null)};r.readAsDataURL(file)})}
 function okThumb(u){return /^(https:\/\/[^\s]+|thumbs\/[\w.\-]+)$/i.test(u||'')}
 function ptsAt(i){return MAX_POINTS*Math.pow(DECAY,i)}
 function p2(p){return (Math.round(p*100)/100).toFixed(2)}
@@ -397,15 +400,24 @@ function vrow(box,n,u,mb){
   var ui=el('input',{value:u||'',placeholder:'Video link (YouTube / TikTok / Medal)','aria-label':'Video link',type:'url'});
   var cb=el('input',{type:'checkbox','aria-label':'Completed on mobile'});cb.checked=!!mb;
   var mt=el('label',{class:'mobtog',title:'This completion was done on mobile'},[cb,document.createTextNode('📱 Mobile')]);
-  var row=el('div',{class:'vrow'},[ni,ui,mt,el('button',{class:'sbtn',type:'button','aria-label':'Remove victor',text:'✕',on:{click:function(){row.remove()}}})]);
+  var fi=el('input',{type:'file',accept:'video/*',style:'display:none','aria-label':'Upload a video file'});
+  var fb=el('button',{class:'sbtn',type:'button',title:'Upload a video file instead of a link',text:'📁 Video file',on:{click:function(){fi.click()}}});
+  fi.addEventListener('change',function(){
+    var fl=fi.files&&fi.files[0];if(!fl)return;
+    if(fl.size>MAX_VIDEO_MB*1024*1024){fi.value='';fb.textContent='📁 Video file';ui.disabled=false;alert('That video is '+Math.round(fl.size/1048576)+' MB. The limit is '+MAX_VIDEO_MB+' MB. Upload it to YouTube/Medal and paste the link instead.');return}
+    ui.value='';ui.disabled=true;ui.placeholder='File: '+fl.name;fb.textContent='📁 '+(fl.name.length>18?fl.name.slice(0,15)+'...':fl.name);
+  });
+  var up=el('button',{class:'sbtn',type:'button','aria-label':'Move victor up',title:'Move up',text:'▲',on:{click:function(){var p=row.previousElementSibling;if(p){box.insertBefore(row,p);up.focus()}}}});
+  var dn=el('button',{class:'sbtn',type:'button','aria-label':'Move victor down',title:'Move down',text:'▼',on:{click:function(){var n=row.nextElementSibling;if(n){box.insertBefore(n,row);dn.focus()}}}});
+  var row=el('div',{class:'vrow'},[ni,ui,fb,fi,mt,up,dn,el('button',{class:'sbtn',type:'button','aria-label':'Remove victor',text:'✕',on:{click:function(){row.remove()}}})]);
   box.appendChild(row);return row;
 }
 function modal(){
   var l=levels[openIdx];if(!l)return null;
   var v=l[1];
   var list=el('div',{class:'vlist'},v.length?v.map(function(x){
-    return okLink(x[1])
-      ?el('a',{class:'v',href:x[1],target:'_blank',rel:'noopener noreferrer'},[el('span',{},[document.createTextNode(x[0])].concat(x[2]?[el('span',{class:'mob',text:'📱 Mobile'})]:[])),el('small',{text:'Watch clip ↗'})])
+    return (okLink(x[1])||okVid(x[1]))
+      ?el('a',{class:'v',href:x[1],target:'_blank',rel:'noopener noreferrer'},[el('span',{},[document.createTextNode(x[0])].concat(x[2]?[el('span',{class:'mob',text:'📱 Mobile'})]:[])),el('small',{text:okVid(x[1])?'Watch video ↗':'Watch clip ↗'})])
       :el('div',{class:'v'},[el('span',{},[document.createTextNode(x[0])].concat(x[2]?[el('span',{class:'mob',text:'📱 Mobile'})]:[]))]);
   }):[el('p',{class:'hint',text:'No victors yet.'})]);
   var kids=[
@@ -441,20 +453,31 @@ function modal(){
     kids.push(el('div',{class:'edit'},[el('h4',{text:'Edit victors'}),rows,
       el('div',{class:'actions'},[
         el('button',{class:'btn',type:'button',text:'+ Add victor',on:{click:function(){vrow(rows,'','').firstChild.focus()}}}),
-        el('button',{class:'btn main',type:'button',text:'Save',on:{click:function(){
-          var out=[],bad='';
+        el('button',{class:'btn main',type:'button',text:'Save',on:{click:async function(){
+          var out=[],bad='',jobs=[];
           Array.prototype.forEach.call(rows.children,function(r){
             var n=r.children[0].value.trim(),u=r.children[1].value.trim();
             if(!n)return;
-            if(u&&!okLink(u))bad=n;
-            var vv=[n,u];if(r.querySelector('input[type=checkbox]').checked)vv.push(true);out.push(vv);
+            var vf=r.querySelector('input[type=file]').files[0];
+            if(u&&!okLink(u)&&!okVid(u))bad=n;
+            var vv=[n,vf?'':u];if(r.querySelector('input[type=checkbox]').checked)vv.push(true);out.push(vv);
+            if(vf)jobs.push({vv:vv,file:vf});
           });
           if(bad){err.textContent='The link for "'+bad+'" must start with https://';return}
           if(reading){err.textContent='Wait a second, the image is still being read.';return}
           var tv=thumbIn.value.trim();
           if(tv&&!/^https:\/\/[^\s]+$/i.test(tv)){err.textContent='The thumbnail link must start with https://';return}
-          levels[idx][1]=out;
           var files=[];
+          for(var j=0;j<jobs.length;j++){
+            var jb=jobs[j];err.textContent='Reading video '+(j+1)+' of '+jobs.length+'...';
+            var vd=await readB64(jb.file);
+            if(!vd){err.textContent='Could not read the video for "'+jb.vv[0]+'".';return}
+            var vx=(/\.(mp4|webm|mov|m4v|mkv)$/i.exec(jb.file.name)||[0,'mp4'])[1].toLowerCase();
+            var vp='videos/'+(lkey(levels[idx][0]).slice(0,20)||'level')+'-'+(lkey(jb.vv[0]).slice(0,16)||'player')+'-'+Date.now().toString(36)+j+'.'+vx;
+            files.push([vp,vd,true]);jb.vv[1]=vp;
+          }
+          err.textContent='';
+          levels[idx][1]=out;
           if(pending){var tp='thumbs/'+(lkey(levels[idx][0]).slice(0,24)||'level')+'-'+Date.now().toString(36)+'.jpg';files.push([tp,pending,true]);levels[idx][2]=tp;thumbCache[tp]='data:image/jpeg;base64,'+pending;delete pend[pkey]}
           else if(tv||!(levels[idx][2]&&!/^https:/i.test(levels[idx][2])))levels[idx][2]=tv||null;
           files.push([listFile,levelsText()]);
@@ -724,12 +747,14 @@ function viewSubmit(){
 function render(){
   var useC=(tab==='challenges')||(tab==='players'&&lbMode==='challenges');
   levels=useC?lists.c:lists.d;listFile=useC?'challenges.json':'levels.json';
-  renderNav();renderFooter();app.textContent='';
+  renderNav();renderFooter();setHH();app.textContent='';
   if(notice)app.appendChild(el('div',{class:'notice narrow',role:'alert',text:notice}));
   app.appendChild((tab==='list'||tab==='challenges')?viewList():tab==='players'?viewPlayers():tab==='packs'?viewPacks():tab==='guides'?viewGuides():viewSubmit());
   if(openIdx>=0&&(tab==='list'||tab==='challenges')){var m=modal();if(m)app.appendChild(m)}
 }
 try{var th=localStorage.getItem('theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th)}catch(e){}
+function setHH(){var h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
+window.addEventListener('resize',setHH);window.addEventListener('load',setHH);
 document.getElementById('brand').addEventListener('click',function(){go('list')});
 document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openIdx>=0)closeModal()});

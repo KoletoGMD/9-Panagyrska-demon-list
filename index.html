@@ -198,6 +198,9 @@ footer{border-top:1px solid var(--line);background:var(--bar);padding:26px 20px 
 /* ===== SETTINGS ===== */
 // Formspree link for submitted records. Example: 'https://formspree.io/f/abcdwxyz'
 var FORM_URL = '';
+// Discord webhook for submitted records (Discord channel > Edit Channel > Integrations > Webhooks > Copy Webhook URL).
+// Example: 'https://discord.com/api/webhooks/123456/abcdef'. If this is filled in, it is used instead of FORM_URL.
+var DISCORD_URL = '';
 // Detected automatically from the address (username.github.io/repo). Fill in by hand for a custom domain:
 var OWNER = '', REPO = '';
 // Points: level #1 gives MAX_POINTS, each next level gives DECAY times the one before it
@@ -727,14 +730,27 @@ function viewSubmit(){
   var dl=el('datalist',{id:'lv'});lists.d.concat(lists.c).forEach(function(l){dl.appendChild(el('option',{value:l[0]}))});
   var which=el('select',{'aria-label':'Which list'},[el('option',{value:'Demon list',text:'Demon list'}),el('option',{value:'Challenge list',text:'Challenge list'})]);
   var u=el('input',{type:'url',placeholder:'https://youtube.com/...'});
-  var m=el('p',{class:'hint',role:'status',style:'margin-top:14px',text:FORM_URL?'':'Submissions are not set up yet by the admin.'});
+  var m=el('p',{class:'hint',role:'status',style:'margin-top:14px',text:(FORM_URL||DISCORD_URL)?'':'Submissions are not set up yet by the admin.'});
   var b=el('button',{class:'btn main',text:'Submit record',on:{click:async function(){
     var pv=p.value.trim(),lv=s.value.trim(),uv=u.value.trim();
     if(!pv||!lv||!okLink(uv)){m.textContent='Fill in your nickname, the level, and a video link (starting with https://).';return}
-    if(!FORM_URL){m.textContent='Submissions are not set up yet by the admin.';return}
+    if(!(FORM_URL||DISCORD_URL)){m.textContent='Submissions are not set up yet by the admin.';return}
     b.disabled=true;
     try{
-      var r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({player:pv,list:which.value,level:lv,video:uv})});
+      var r;
+      if(DISCORD_URL){
+        var cut=function(t,n){t=String(t);return t.length>n?t.slice(0,n-1)+'…':t};
+        r=await fetch(DISCORD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+          username:'Record submissions',allowed_mentions:{parse:[]},
+          content:'New record submitted: '+uv,
+          embeds:[{title:'New record submission',color:0x6ea0ff,timestamp:new Date().toISOString(),fields:[
+            {name:'Player',value:cut(pv,1000),inline:true},
+            {name:'List',value:which.value,inline:true},
+            {name:'Level',value:cut(lv,1000),inline:false},
+            {name:'Video',value:cut(uv,1000),inline:false}]}]})});
+      }else{
+        r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({player:pv,list:which.value,level:lv,video:uv})});
+      }
       if(!r.ok)throw new Error('Error '+r.status);
       m.textContent='Submitted! Your record will be reviewed.';p.value='';s.value='';u.value='';
     }catch(e){m.textContent='Submit failed: '+(e.message||e)}

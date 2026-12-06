@@ -200,7 +200,7 @@ footer{border-top:1px solid var(--line);background:var(--bar);padding:26px 20px 
 var FORM_URL = '';
 // Discord webhook for submitted records (Discord channel > Edit Channel > Integrations > Webhooks > Copy Webhook URL).
 // Example: 'https://discord.com/api/webhooks/123456/abcdef'. If this is filled in, it is used instead of FORM_URL.
-var DISCORD_URL = 'https://discord.com/api/webhooks/1578712096932106390/1S6qtM0EzF0RzzQ18dDtioIwSVif-JemB8C6ifVwzCqRJ24N-b8u2XlyZyY7UQVi8Hq7';
+var DISCORD_URL = '';
 // Detected automatically from the address (username.github.io/repo). Fill in by hand for a custom domain:
 var OWNER = '', REPO = '';
 // Points: level #1 gives MAX_POINTS, each next level gives DECAY times the one before it
@@ -270,7 +270,9 @@ function normalize(d){
     var v=l[1],list;
     if(Array.isArray(v))list=v.map(function(x){if(!Array.isArray(x))return [String(x),''];var r=[String(x[0]||''),String(x[1]||'')];if(x[2])r.push(true);return r});
     else list=String(v||'').split('/').map(function(z){return z.trim()}).filter(Boolean).map(function(n){return [n,'']});
-    return [l[0],list,(typeof l[2]==='string'&&okThumb(l[2]))?l[2]:null];
+    var r=[l[0],list,(typeof l[2]==='string'&&okThumb(l[2]))?l[2]:null];
+    var gid=String(l[3]==null?'':l[3]).trim();if(/^\d{1,12}$/.test(gid))r.push(gid);
+    return r;
   });
 }
 function normPacks(d){
@@ -286,6 +288,11 @@ function api(method,file,body){
     headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'},
     body:body?JSON.stringify(body):undefined
   });
+}
+function copyText(t,btn){
+  var done=function(){var o=btn.getAttribute('data-l')||btn.textContent;btn.setAttribute('data-l',o);btn.textContent='Copied!';setTimeout(function(){btn.textContent=o},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
 }
 function levelsText(){return '[\n'+levels.map(function(l){return JSON.stringify(l)}).join(',\n')+'\n]'}
 function packsText(){return '[\n'+packs.map(function(p){return JSON.stringify(p)}).join(',\n')+'\n]'}
@@ -427,6 +434,7 @@ function modal(){
     el('button',{id:'closeBtn',class:'close','aria-label':'Close',text:'×',on:{click:closeModal}}),
     el('h2',{text:'#'+(openIdx+1)+' '+l[0]}),
     el('p',{class:'sub',text:p2(ptsAt(openIdx))+' points for each victor'})];
+  if(l[3]){var cbn=el('button',{class:'sbtn',type:'button',text:'Copy',style:'margin-left:10px','aria-label':'Copy level ID'});cbn.addEventListener('click',function(){copyText(l[3],cbn)});kids.push(el('p',{class:'sub',style:'display:flex;align-items:center;flex-wrap:wrap'},[document.createTextNode('Level ID: '),el('strong',{text:l[3],style:'margin-left:6px;user-select:all'}),cbn]))}
   var mth=thumbOf(l);
   if(mth){var mi=el('img',{class:'mthumb',src:mth,alt:'',referrerpolicy:'no-referrer'});mi.addEventListener('error',function(){mi.remove()});kids.push(mi)}
   kids.push(el('h4',{text:'Victors ('+v.length+')'}),list);
@@ -450,6 +458,11 @@ function modal(){
       reading=true;pending=null;delete pend[pkey];fnote.textContent='Reading image...';
       resizeImage(fl,function(b,d){reading=false;pending=b;if(b){pend[pkey]={b:b,d:d};showPrev(d)}fnote.textContent=b?'Image ready. Click Save to upload it.':'Could not read that image. Try a JPG or PNG.'});
     });
+    var idIn=el('input',{value:l[3]||'',placeholder:'Level ID (numbers only)',inputmode:'numeric','aria-label':'Level ID'});
+    var idErr=el('p',{class:'hint',role:'alert'});
+    kids.push(el('div',{class:'edit'},[el('h4',{text:'Level ID'}),
+      el('p',{class:'hint',style:'margin:0 0 8px',text:'Players can copy this instead of searching for the level in Geometry Dash.'}),idIn,idErr,
+      el('button',{class:'btn',type:'button',text:'Save ID',on:{click:function(){var v=idIn.value.trim();if(v&&!/^\d{1,12}$/.test(v)){idErr.textContent='The ID must be numbers only.';return}levels[idx].length=Math.max(levels[idx].length,3);if(v)levels[idx][3]=v;else levels[idx].length=3;save()}}})]));
     kids.push(el('div',{class:'edit'},[el('h4',{text:'Edit thumbnail'}),
       el('p',{class:'hint',style:'margin:0 0 8px',text:'Paste an image link or upload a picture. Without one, the thumbnail comes from a YouTube link.'}),thumbIn,fileIn,fnote,prev,
       el('button',{class:'sbtn del',type:'button',text:'Remove thumbnail',on:{click:function(){levels[idx][2]=null;save()}}})]));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>9-ta panagyrska demon list</title>
+<title>9-ta Panagyrska Demon List</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
@@ -11,18 +11,12 @@
   --bar:rgba(23,26,32,.92);--panel:#1d2027;--panel2:#252932;--hover:#2d323d;--line:#353b47;
   --ink:#eceef2;--mute:#9aa2b1;--acc:#6ea0ff;--accink:#0b1220;--danger:#ff7b7b;
   --grad:#6ea0ff;
+  color-scheme:dark;
   --gold:#e8c05a;--silver:#b8c0cc;--bronze:#cf9264;--shadow:0 2px 10px rgba(0,0,0,.28);
-}
-:root[data-theme="light"]{
-  --bg:linear-gradient(180deg,#f6f7f9 0%,#eef0f3 100%);
-  --bar:rgba(255,255,255,.92);--panel:#ffffff;--panel2:#f2f4f7;--hover:#e8ebf0;--line:#d9dde4;
-  --ink:#1d2129;--mute:#646c7a;--acc:#2d63d6;--accink:#ffffff;--danger:#d03b3b;
-  --grad:#2d63d6;
-  --gold:#d9a21b;--silver:#8e9aa4;--bronze:#bf7440;--shadow:0 2px 10px rgba(30,40,60,.08);
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:90px}
-body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--ink);font:400 var(--fs,15px)/1.55 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -33,7 +27,8 @@ button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{
 .brand{font:700 clamp(17px,2.6vw,22px)/1.2 Outfit,system-ui,sans-serif;color:var(--ink);border:0;background:none;padding:0;text-align:left;letter-spacing:-.01em}
 .brand span{color:var(--acc)}
 .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-nav{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;overflow-x:auto;max-width:100%}
+nav{display:flex;gap:8px;flex-wrap:wrap;max-width:100%}
+.island{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;max-width:100%}
 nav button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap}
 nav button:hover{color:var(--ink)}
 nav button[aria-current=true]{background:var(--grad);color:var(--accink)}
@@ -56,6 +51,35 @@ textarea{resize:vertical;line-height:1.6}
 input::placeholder,textarea::placeholder{color:var(--mute)}
 input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 
+/* view settings */
+html[data-thumbs=off] .thumb{display:none}
+html[data-victors=off] .by{display:none}
+html[data-points=off] .pts{display:none}
+html[data-medals=off] .ttl .rk.r1,html[data-medals=off] .ttl .rk.r2,html[data-medals=off] .ttl .rk.r3{color:var(--ink)}
+html[data-mobile=off] .mob{display:none}
+html[data-sticky=off] .searchbox{position:static}
+html[data-layout=compact] .stack{gap:10px}
+html[data-layout=compact] .lcard{padding:10px 16px;gap:16px}
+html[data-layout=compact] .thumb{flex-basis:128px;height:72px}
+html[data-layout=compact] .thumb.ph{font-size:24px}
+html[data-layout=compact] .ttl{font-size:clamp(17px,2.4vw,21px);margin:0 0 2px}
+html[data-layout=compact] .by{font-size:14px;margin:0 0 2px}
+html[data-layout=compact] .pts{font-size:13px}
+html[data-layout=grid] .listwrap{max-width:1100px}
+html[data-layout=grid] .stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-items:stretch}
+html[data-layout=grid] .item{display:flex;flex-direction:column}
+html[data-layout=grid] .lcard{flex-direction:column;align-items:stretch;gap:14px;padding:14px;height:100%}
+html[data-layout=grid] .thumb{flex:none;width:100%;height:150px}
+html[data-layout=grid] .ttl{font-size:20px}
+.opt{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:600;cursor:pointer}
+.opt input{width:auto;margin:0}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.swatch{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:13px}
+.swatch i{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.swatch:hover{border-color:var(--acc)}
+.cpick{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+.cpick label{display:flex;align-items:center;gap:10px;margin:0;font-weight:600}
+.cpick input[type=color]{width:44px;height:36px;padding:2px;border-radius:10px;cursor:pointer}
 /* level cards */
 .stack{display:flex;flex-direction:column;gap:18px}
 .lcard{display:flex;gap:28px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 28px;box-shadow:var(--shadow);transition:border-color .15s,background .15s}
@@ -185,13 +209,13 @@ footer{border-top:1px solid var(--line);background:var(--bar);padding:26px 20px 
 </head>
 <body>
 <header class="top"><div class="bar">
-  <button class="brand" id="brand" aria-label="Go to the demon list">9-ta panagyrska demon list</button>
+  <button class="brand" id="brand" aria-label="Go to the demon list">9-ta Panagyrska Demon List</button>
   <div class="right"><nav id="nav"></nav><div class="tools-r" id="adm"></div></div>
 </div></header>
 <main id="app"></main>
 <footer><div class="fin">
-  <div class="frow"><span class="brand">9-ta panagyrska demon list</span><div class="flinks" id="flinks"></div></div>
-  <div class="fbot"><span>© 2026 9-ta panagyrska demon list. Not affiliated with RobTop Games.</span><button class="sbtn" id="totop">↑ Back to top</button></div>
+  <div class="frow"><span class="brand">9-ta Panagyrska Demon List</span><div class="flinks" id="flinks"></div></div>
+  <div class="fbot"><span>© 2026 9-ta Panagyrska Demon List. Not affiliated with RobTop Games.</span><button class="sbtn" id="totop">↑ Back to top</button></div>
 </div></footer>
 <script>
 (function(){
@@ -377,29 +401,27 @@ function computePlayers(usePacks){
 }
 
 /* ---- chrome ---- */
-var TABS=[['list','Demon list'],['challenges','Challenge list'],['players','Leaderboard'],['packs','Packs'],['guides','Guidelines'],['submit','Submit']];
+var ISLANDS=[
+  [['challenges','Challenge list'],['packs','Packs']],
+  [['players:demons','Demon leaderboard'],['players:challenges','Challenge leaderboard']],
+  [['guides','Guidelines'],['submit','Submit'],['suggest','Suggestions']]
+];
 function go(t){tab=t;q='';notice='';openIdx=-1;render();window.scrollTo(0,0)}
 function renderNav(){
   nav.textContent='';
-  TABS.forEach(function(t){nav.appendChild(el('button',{text:t[1],'aria-current':tab===t[0],on:{click:function(){go(t[0])}}}))});
+  ISLANDS.forEach(function(isl){
+    nav.appendChild(el('div',{class:'island'},isl.map(function(t){
+      var parts=t[0].split(':'),isLb=parts[0]==='players';
+      var cur=isLb?(tab==='players'&&lbMode===parts[1]):tab===parts[0];
+      return el('button',{text:t[1],'aria-current':cur,on:{click:function(){if(isLb)lbMode=parts[1];go(parts[0])}}});
+    })));
+  });
   adm.textContent='';
-  var theme=document.documentElement.getAttribute('data-theme');
-  adm.appendChild(el('button',{class:'ibtn','aria-label':'Switch light or dark theme',text:theme==='dark'?'☾':'☀',on:{click:function(){
-    var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}render();
-  }}}));
-  if(isAdmin()){
-    adm.appendChild(el('button',{class:'ibtn',text:'Log out',on:{click:function(){localStorage.removeItem('gh_token');token='';editMode=false;editPacks=false;editGuides=false;notice='Logged out of admin mode.';render()}}}));
-  }else{
-    adm.appendChild(el('button',{class:'ibtn',text:'Admin',on:{click:function(){
-      var t=prompt('Paste your GitHub token (it is saved only in this browser):');
-      if(t&&t.trim()){token=t.trim();localStorage.setItem('gh_token',token);notice='Admin mode is on.';render()}
-    }}}));
-  }
+  adm.appendChild(el('button',{class:'ibtn'+(tab==='settings'?' on':''),'aria-current':tab==='settings',text:'⚙ Settings',on:{click:function(){go('settings')}}}));
 }
 function renderFooter(){
   var f=document.getElementById('flinks');f.textContent='';
-  TABS.forEach(function(t){f.appendChild(el('button',{text:t[1],on:{click:function(){go(t[0])}}}))});
+  ISLANDS.forEach(function(isl){isl.forEach(function(t){var parts=t[0].split(':');f.appendChild(el('button',{text:t[1],on:{click:function(){if(parts[0]==='players')lbMode=parts[1];go(parts[0])}}}))})});
 }
 
 /* ---- victors window ---- */
@@ -515,7 +537,7 @@ function searchField(ph,val,onInput){
 function viewList(){
   var one=levels===lists.c?'challenge':'level',many=levels===lists.c?'challenges':'levels';
   var f=document.createDocumentFragment();
-  var wrap=el('div',{class:'narrow'});
+  var wrap=el('div',{class:'narrow listwrap'});
   var listBox=el('div',{class:'stack'});
   var sb=el('div',{class:'box searchbox'});
   sb.appendChild(searchField('Search '+many+' or victors...',q,function(v){q=v;drawList()}));
@@ -615,7 +637,7 @@ function viewPlayers(){
     var comp=el('div',{class:'comp'});
     p.idx.forEach(function(i,k){
       if(k)comp.appendChild(el('i',{text:'•'}));
-      comp.appendChild(el('span',{class:i<3?'top':'',text:levels[i][0]+(p.mob[i]?' 📱':''),title:p.mob[i]?'Completed on mobile':''}));
+      comp.appendChild(el('span',{class:i<3?'top':'',text:levels[i][0]+(p.mob[i]&&prefs.mobile?' 📱':''),title:p.mob[i]?'Completed on mobile':''}));
     });
     right.appendChild(comp);
     if(Object.keys(p.mob).length)right.appendChild(el('p',{class:'hint',style:'text-align:center',text:'📱 = completed on mobile'}));
@@ -737,6 +759,149 @@ function viewGuides(){
   return wrap;
 }
 
+var PREF_DEF={acc:null,bg:null,size:'normal',layout:'cards',thumbs:true,victors:true,points:true,medals:true,mobile:true,sticky:true};
+var PRESETS=[['Default',null,null],['Midnight','#0e1424','#6ea0ff'],['Amoled','#000000','#4de1c1'],['Forest','#101a14','#4ade80'],['Crimson','#1a1114','#ff5d73'],['Purple','#17131f','#a78bfa'],['Sunset','#1c1512','#fb923c']];
+function loadPrefs(){var p={},k;for(k in PREF_DEF)p[k]=PREF_DEF[k];try{var o=JSON.parse(localStorage.getItem('prefs')||'{}');for(k in o)if(k in PREF_DEF)p[k]=o[k]}catch(e){}return p}
+var prefs=loadPrefs();
+function savePrefs(){try{localStorage.setItem('prefs',JSON.stringify(prefs))}catch(e){}}
+function okHex(h){return /^#[0-9a-f]{6}$/i.test(h||'')}
+function hex2rgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function rgb2hex(a){return '#'+a.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return (v<16?'0':'')+v.toString(16)}).join('')}
+function mixc(a,b,t){var x=hex2rgb(a),y=hex2rgb(b);return rgb2hex([0,1,2].map(function(i){return x[i]+(y[i]-x[i])*t}))}
+function lum(h){var c=hex2rgb(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function applyPrefs(){
+  var root=document.documentElement,st=root.style;
+  var baseNames=['--bg','--bar','--panel','--panel2','--hover','--line','--ink','--mute','--danger','--shadow'];
+  if(okHex(prefs.bg)){
+    var dark=lum(prefs.bg)<0.4,tw=dark?'#ffffff':'#000000',k=dark?1:.8;
+    var rgb=hex2rgb(mixc(prefs.bg,tw,.03*k));
+    st.setProperty('--bg','linear-gradient(180deg,'+mixc(prefs.bg,tw,.03*k)+' 0%,'+prefs.bg+' 100%)');
+    st.setProperty('--bar','rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',.92)');
+    st.setProperty('--panel',mixc(prefs.bg,tw,.06*k));
+    st.setProperty('--panel2',mixc(prefs.bg,tw,.11*k));
+    st.setProperty('--hover',mixc(prefs.bg,tw,.16*k));
+    st.setProperty('--line',mixc(prefs.bg,tw,.24*k));
+    st.setProperty('--ink',dark?'#eceef2':'#1d2129');
+    st.setProperty('--mute',dark?'#9aa2b1':'#646c7a');
+    st.setProperty('--danger',dark?'#ff7b7b':'#d03b3b');
+    st.setProperty('--shadow',dark?'0 2px 10px rgba(0,0,0,.28)':'0 2px 10px rgba(30,40,60,.1)');
+    st.colorScheme=dark?'dark':'light';
+  }else{baseNames.forEach(function(n){st.removeProperty(n)});st.colorScheme='dark'}
+  if(okHex(prefs.acc)){
+    st.setProperty('--acc',prefs.acc);st.setProperty('--grad',prefs.acc);
+    st.setProperty('--accink',lum(prefs.acc)>0.4?'#0b1220':'#ffffff');
+  }else{['--acc','--grad','--accink'].forEach(function(n){st.removeProperty(n)})}
+  st.setProperty('--fs',({small:'13px',normal:'15px',large:'17px'})[prefs.size]||'15px');
+  root.setAttribute('data-layout',prefs.layout||'cards');
+  ['thumbs','victors','points','medals','mobile','sticky'].forEach(function(k){root.setAttribute('data-'+k,prefs[k]===false?'off':'on')});
+}
+function viewSettings(){
+  var kids=[];
+  /* appearance */
+  var accIn=el('input',{type:'color',value:okHex(prefs.acc)?prefs.acc:'#6ea0ff','aria-label':'Accent colour'});
+  var bgIn=el('input',{type:'color',value:okHex(prefs.bg)?prefs.bg:'#171a20','aria-label':'Background colour'});
+  accIn.addEventListener('input',function(){prefs.acc=accIn.value;savePrefs();applyPrefs()});
+  bgIn.addEventListener('input',function(){prefs.bg=bgIn.value;savePrefs();applyPrefs()});
+  var sw=el('div',{class:'swatches'},PRESETS.map(function(p){
+    return el('button',{class:'swatch',type:'button',on:{click:function(){prefs.bg=p[1];prefs.acc=p[2];savePrefs();applyPrefs();render()}}},
+      [el('i',{style:'background:'+(p[2]||'#6ea0ff')+';border-color:'+(p[1]||'#171a20')}),document.createTextNode(p[0])]);
+  }));
+  kids.push(el('div',{class:'box pad',style:'margin-bottom:20px'},[
+    el('h3',{class:'gh',style:'margin-top:0',text:'Colours'}),
+    el('p',{class:'hint',text:'Pick a preset or choose your own colours.'}),sw,
+    el('div',{class:'cpick'},[el('label',{},[accIn,document.createTextNode('Accent colour')]),el('label',{},[bgIn,document.createTextNode('Background colour')])]),
+    el('label',{text:'Text size'}),
+    (function(){var sel=el('select',{'aria-label':'Text size'},[el('option',{value:'small',text:'Small'}),el('option',{value:'normal',text:'Normal'}),el('option',{value:'large',text:'Large'})]);sel.value=prefs.size;sel.addEventListener('change',function(){prefs.size=sel.value;savePrefs();applyPrefs()});return sel})()
+  ]));
+  /* view */
+  function opt(key,text){var cb=el('input',{type:'checkbox'});cb.checked=prefs[key]!==false;cb.addEventListener('change',function(){prefs[key]=cb.checked;savePrefs();applyPrefs()});return el('label',{class:'opt'},[cb,document.createTextNode(text)])}
+  var lay=el('select',{'aria-label':'How levels are shown'},[el('option',{value:'cards',text:'Cards (large, one per row)'}),el('option',{value:'compact',text:'Compact list (smaller rows)'}),el('option',{value:'grid',text:'Grid (several per row)'})]);
+  lay.value=prefs.layout;lay.addEventListener('change',function(){prefs.layout=lay.value;savePrefs();applyPrefs()});
+  kids.push(el('div',{class:'box pad',style:'margin-bottom:20px'},[
+    el('h3',{class:'gh',style:'margin-top:0',text:'View'}),
+    el('label',{text:'How levels are shown'}),lay,
+    opt('thumbs','Show thumbnails'),opt('victors','Show who beat each level'),opt('points','Show points'),
+    opt('medals','Gold, silver and bronze for the top 3'),opt('mobile','Show 📱 mobile badges'),opt('sticky','Keep the search bar on screen while scrolling')
+  ]));
+  kids.push(el('div',{class:'box pad',style:'margin-bottom:20px'},[
+    el('p',{class:'hint',style:'margin:0 0 12px',text:'These settings are saved on this device only and do not change the site for anyone else.'}),
+    el('button',{class:'btn del',type:'button',text:'Reset all settings',on:{click:function(){prefs=loadPrefs();for(var k in PREF_DEF)prefs[k]=PREF_DEF[k];savePrefs();applyPrefs();render()}}})
+  ]));
+  /* admin */
+  var adminBox;
+  if(isAdmin()){
+    adminBox=el('div',{class:'box pad'},[el('h3',{class:'gh',style:'margin-top:0',text:'Admin'}),
+      el('p',{class:'hint',text:'Admin mode is on. You can edit lists, victors, packs and guidelines.'}),
+      el('button',{class:'btn',type:'button',text:'Log out',on:{click:function(){localStorage.removeItem('gh_token');token='';editMode=false;editPacks=false;editGuides=false;notice='Logged out of admin mode.';render()}}})]);
+  }else{
+    var ti=el('input',{type:'password',placeholder:'GitHub token',autocomplete:'off','aria-label':'GitHub token'});
+    var login=function(){var t=ti.value.trim();if(!t)return;token=t;try{localStorage.setItem('gh_token',token)}catch(e){}notice='Admin mode is on.';render()};
+    ti.addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+    adminBox=el('div',{class:'box pad'},[el('h3',{class:'gh',style:'margin-top:0',text:'Admin log in'}),
+      el('p',{class:'hint',text:'Only for the people who run the list. Paste your GitHub token. It is saved only in this browser.'}),ti,
+      el('div',{class:'actions',style:'margin-top:12px'},[el('button',{class:'btn main',type:'button',text:'Log in',on:{click:login}})])]);
+  }
+  kids.push(adminBox);
+  return el('div',{class:'narrow'},[el('h2',{class:'t',style:'text-align:left;font-size:28px;margin-bottom:16px',text:'Settings'})].concat(kids));
+}
+function viewSuggest(){
+  var p=el('input',{placeholder:'Your nickname',maxlength:'60','aria-label':'Nickname'});
+  var type=el('select',{'aria-label':'Type of suggestion'},[
+    el('option',{value:'Level placement',text:'Move a level (change its placement)'}),
+    el('option',{value:'Add a level',text:'Add a new level to a list'}),
+    el('option',{value:'Other',text:'Something else (rules, site, ideas)'})]);
+  var which=el('select',{'aria-label':'Which list'},[el('option',{value:'Demon list',text:'Demon list'}),el('option',{value:'Challenge list',text:'Challenge list'})]);
+  var lv=el('input',{list:'slv',placeholder:'Type a level name'});
+  var dl=el('datalist',{id:'slv'});
+  function fillDl(){dl.textContent='';(which.value==='Demon list'?lists.d:lists.c).forEach(function(l){dl.appendChild(el('option',{value:l[0]}))})}
+  fillDl();
+  var wl=el('label',{text:'Level'}),wlist=el('label',{text:'List'}),wp=el('label',{text:'Where should it be placed?'});
+  var pl=el('input',{placeholder:'e.g. #5, or between Hyper Paradox and Bxy'});
+  var t=el('textarea',{rows:'6',maxlength:'1500',placeholder:'Explain your reasoning: why should it move or be added?'});
+  var m=el('p',{class:'hint',role:'status',style:'margin-top:14px',text:(FORM_URL||DISCORD_URL)?'':'Suggestions are not set up yet by the admin.'});
+  function sync(){
+    var other=type.value==='Other',mv=type.value==='Level placement';
+    wlist.style.display=other?'none':'';which.style.display=other?'none':'';lv.style.display=other?'none':'';wl.style.display=other?'none':'';
+    pl.style.display=other?'none':'';wp.style.display=other?'none':'';
+    wp.textContent=mv?'Where should it be placed?':'Where should it be placed? (optional)';
+  }
+  type.addEventListener('change',sync);which.addEventListener('change',fillDl);sync();
+  var b=el('button',{class:'btn main',text:'Send suggestion',on:{click:async function(){
+    var pv=p.value.trim(),tv=t.value.trim(),lvv=lv.value.trim(),plv=pl.value.trim(),other=type.value==='Other';
+    if(!pv){m.textContent='Enter your nickname.';return}
+    if(!other&&!lvv){m.textContent='Enter the level name.';return}
+    if(type.value==='Level placement'&&!plv){m.textContent='Say where the level should be placed.';return}
+    if(tv.length<5){m.textContent='Write your reasoning first.';return}
+    if(!(FORM_URL||DISCORD_URL)){m.textContent='Suggestions are not set up yet by the admin.';return}
+    var cur='';
+    if(!other){var arr=which.value==='Demon list'?lists.d:lists.c;for(var i=0;i<arr.length;i++){if(lkey(arr[i][0])===lkey(lvv)){cur='#'+(i+1);break}}}
+    b.disabled=true;
+    try{
+      var r;
+      if(DISCORD_URL){
+        var cut=function(x,n){x=String(x);return x.length>n?x.slice(0,n-1)+'…':x};
+        var fields=[{name:'From',value:cut(pv,200),inline:true},{name:'Type',value:type.value,inline:true}];
+        if(!other){
+          fields.push({name:'List',value:which.value,inline:true},{name:'Level',value:cut(lvv,500),inline:true});
+          fields.push({name:'Current placement',value:cur||'Not on the list',inline:true});
+          if(plv)fields.push({name:'Suggested placement',value:cut(plv,500),inline:true});
+        }
+        r=await fetch(DISCORD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+          username:'Suggestions',allowed_mentions:{parse:[]},
+          embeds:[{title:'New suggestion: '+type.value,description:cut(tv,3900),color:0xf5a623,timestamp:new Date().toISOString(),fields:fields}]})});
+      }else{
+        r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({type:type.value,from:pv,list:other?'':which.value,level:lvv,current_placement:cur,suggested_placement:plv,reason:tv})});
+      }
+      if(!r.ok)throw new Error('Error '+r.status);
+      m.textContent='Thank you! Your suggestion was sent.';t.value='';lv.value='';pl.value='';
+    }catch(e){m.textContent='Could not send: '+(e.message||e)}
+    b.disabled=false;
+  }}});
+  return el('div',{class:'narrow'},[el('div',{class:'box pad'},[el('h2',{class:'t',style:'text-align:left;font-size:28px',text:'Suggestions'}),
+    el('p',{class:'lead',text:'Think a level is placed wrong, or that a level should be added? Tell us and we will look at it.'}),
+    el('label',{text:'Nickname'}),p,el('label',{text:'What is your suggestion about?'}),type,
+    wlist,which,wl,lv,dl,wp,pl,el('label',{text:'Your reasoning'}),t,el('div',{class:'actions',style:'margin-top:16px'},[b]),m])]);
+}
 function viewSubmit(){
   var p=el('input',{placeholder:'Your nickname'});
   var s=el('input',{list:'lv',placeholder:'Type a level name'});
@@ -778,10 +943,10 @@ function render(){
   levels=useC?lists.c:lists.d;listFile=useC?'challenges.json':'levels.json';
   renderNav();renderFooter();setHH();app.textContent='';
   if(notice)app.appendChild(el('div',{class:'notice narrow',role:'alert',text:notice}));
-  app.appendChild((tab==='list'||tab==='challenges')?viewList():tab==='players'?viewPlayers():tab==='packs'?viewPacks():tab==='guides'?viewGuides():viewSubmit());
+  app.appendChild((tab==='list'||tab==='challenges')?viewList():tab==='players'?viewPlayers():tab==='packs'?viewPacks():tab==='guides'?viewGuides():tab==='suggest'?viewSuggest():tab==='settings'?viewSettings():viewSubmit());
   if(openIdx>=0&&(tab==='list'||tab==='challenges')){var m=modal();if(m)app.appendChild(m)}
 }
-try{var th=localStorage.getItem('theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th)}catch(e){}
+applyPrefs();
 function setHH(){var h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
 window.addEventListener('resize',setHH);window.addEventListener('load',setHH);
 document.getElementById('brand').addEventListener('click',function(){go('list')});

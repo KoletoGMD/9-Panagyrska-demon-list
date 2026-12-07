@@ -12,11 +12,13 @@
 - Placement is decided by the opinions of the players who beat the level.
 
 # Challenge list
-- The challenge list is for short challenges (Around 30 sec)
+- The challenge list is for short challenges ( Around 30 sec ).
 - Challenges are ranked by difficulty, hardest first, the same way as the demon list.
 - The same video proof rules apply: the whole run, with clicks.
 - Rated Extreme Demons go on the demon list, not on the challenge list.
+- Requires Minimal deco to be on the list ( For Example The Second Unnamed ).
 
 # Opinion Banned People
 - Zayo
 - Magic Bob4o
+- Nhelvy

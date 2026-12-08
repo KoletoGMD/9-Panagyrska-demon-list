@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{
 /* header */
 .top{background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)}
 .bar{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.brand{font:700 clamp(17px,2.6vw,22px)/1.2 Outfit,system-ui,sans-serif;color:var(--ink);border:0;background:none;padding:0;text-align:left;letter-spacing:-.01em}
+.brand{cursor:default;font:700 clamp(17px,2.6vw,22px)/1.2 Outfit,system-ui,sans-serif;color:var(--ink);border:0;background:none;padding:0;text-align:left;letter-spacing:-.01em}
 .brand span{color:var(--acc)}
 .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 nav{display:flex;gap:8px;flex-wrap:wrap;max-width:100%}
@@ -80,6 +80,40 @@ html[data-layout=grid] .ttl{font-size:20px}
 .cpick{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
 .cpick label{display:flex;align-items:center;gap:10px;margin:0;font-weight:600}
 .cpick input[type=color]{width:44px;height:36px;padding:2px;border-radius:10px;cursor:pointer}
+/* clean settings */
+.sec{margin:0 0 26px}
+.sec>h4{margin:0 0 8px 6px;font:700 12px Outfit,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--mute)}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-top:1px solid var(--line);margin:0}
+.srow:first-child{border-top:0}
+.srow.col{flex-direction:column;align-items:stretch;gap:12px}
+.stx{min-width:0}
+.stx b{display:block;font-weight:600;color:var(--ink)}
+.stx small{display:block;color:var(--mute);font-size:13px;margin-top:2px;font-weight:400}
+.srow .seg{margin:0;flex:none}
+.srow input[type=color]{width:48px;height:34px;padding:2px;border-radius:10px;cursor:pointer;flex:none}
+.srow input[type=password],.srow input.wh{flex:1 1 220px;min-width:0}
+.themes{display:flex;gap:14px;flex-wrap:wrap}
+.theme{width:62px;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;font-size:12px;font-weight:600;color:var(--mute)}
+.theme i{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);display:block}
+.theme[aria-pressed=true]{color:var(--ink)}
+.theme[aria-pressed=true] i{border-color:var(--acc);box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--acc)}
+.sw{position:relative;width:44px;height:26px;flex:none}
+.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--hover);border:1px solid var(--line);transition:background .15s,border-color .15s;pointer-events:none}
+.sw i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mute);transition:transform .15s,background .15s}
+.sw input:checked+i{background:var(--acc);border-color:var(--acc)}
+.sw input:checked+i::after{transform:translateX(18px);background:var(--accink)}
+.sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:520px){.srow{flex-wrap:wrap}}
+/* changelog */
+.cl-day{margin:26px 0 8px;font:700 12px Outfit,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--mute)}
+.cl-item{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.cl-ico{flex:none;width:34px;height:34px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:16px}
+.cl-tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.cl-tm{flex:none;color:var(--mute);font-size:13px}
+.qlink{color:var(--acc);font-weight:600}
+.qbad{color:var(--danger)}
 /* level cards */
 .stack{display:flex;flex-direction:column;gap:18px}
 .lcard{display:flex;gap:28px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 28px;box-shadow:var(--shadow);transition:border-color .15s,background .15s}
@@ -209,7 +243,7 @@ footer{border-top:1px solid var(--line);background:var(--bar);padding:26px 20px 
 </head>
 <body>
 <header class="top"><div class="bar">
-  <button class="brand" id="brand" aria-label="Go to the demon list">9-ta Panagyrska Demon List</button>
+  <div class="brand" id="brand">9-ta Panagyrska Demon List</div>
   <div class="right"><nav id="nav"></nav><div class="tools-r" id="adm"></div></div>
 </div></header>
 <main id="app"></main>
@@ -224,7 +258,7 @@ footer{border-top:1px solid var(--line);background:var(--bar);padding:26px 20px 
 var FORM_URL = '';
 // Discord webhook for submitted records (Discord channel > Edit Channel > Integrations > Webhooks > Copy Webhook URL).
 // Example: 'https://discord.com/api/webhooks/123456/abcdef'. If this is filled in, it is used instead of FORM_URL.
-var DISCORD_URL = 'https://discord.com/api/webhooks/1578712096932106390/1S6qtM0EzF0RzzQ18dDtioIwSVif-JemB8C6ifVwzCqRJ24N-b8u2XlyZyY7UQVi8Hq7';
+var DISCORD_URL = '';
 // Detected automatically from the address (username.github.io/repo). Fill in by hand for a custom domain:
 var OWNER = '', REPO = '';
 // Points: level #1 gives MAX_POINTS, each next level gives DECAY times the one before it
@@ -268,6 +302,15 @@ var path='levels.json';
 if(!OWNER){OWNER=location.hostname.split('.')[0]}
 if(!REPO){REPO=location.pathname.split('/')[1]||(OWNER+'.github.io')}
 // Each level is [name, [[victorName, videoLink], ...], null]
+// Set to true to bring the challenge list back (its data stays in challenges.json).
+var CHALLENGES_ON=false;
+var DISCORD_SUGGEST='';
+var changelog=[],pendingLog=[],clShown=40,queue=[];
+try{var qq=JSON.parse(localStorage.getItem('queue')||'[]');if(Array.isArray(qq))queue=qq.filter(function(x){return x&&typeof x.player==='string'&&typeof x.level==='string'})}catch(e){}
+function saveQueue(){try{localStorage.setItem('queue',JSON.stringify(queue))}catch(e){}}
+function listTag(){return levels===lists.c?'[Challenge] ':''}
+function logChange(kind,text){pendingLog.push({t:new Date().toISOString(),k:kind,x:text})}
+function sugUrl(){return DISCORD_SUGGEST||DISCORD_URL}
 var lists={d:[],c:[]},levels=lists.d,listFile='levels.json',lbMode='demons',tab='list',notice='',token=localStorage.getItem('gh_token')||'',busy=false,editMode=false,openIdx=-1,lastFocus=null,dragFrom=-1;
 var q='',pq='',selPlayer='';
 var mobilePlayers={},thumbCache={},pend={};
@@ -318,10 +361,13 @@ function copyText(t,btn){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
   function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
 }
-function levelsText(){return '[\n'+levels.map(function(l){return JSON.stringify(l)}).join(',\n')+'\n]'}
+function listText(arr){return '[\n'+arr.map(function(l){return JSON.stringify(l)}).join(',\n')+'\n]'}
+function levelsText(){return listText(levels)}
 function packsText(){return '[\n'+packs.map(function(p){return JSON.stringify(p)}).join(',\n')+'\n]'}
 async function saveFiles(files){
   if(busy)return;busy=true;notice='Saving...';render();
+  var nLog=pendingLog.length,merged=null;
+  if(nLog){merged=pendingLog.slice().reverse().concat(changelog).slice(0,300);files=files.concat([['changelog.json',JSON.stringify(merged,null,1)]])}
   try{
     for(var k=0;k<files.length;k++){
       var f=files[k],sha;
@@ -334,6 +380,7 @@ async function saveFiles(files){
       var r=await api('PUT',f[0],body);
       if(!r.ok){var ej=await r.json().catch(function(){return{}});throw new Error(ej.message||('Error '+r.status))}
     }
+    if(merged){changelog=merged;pendingLog.splice(0,nLog)}
     notice='Saved! Everyone will see the change in about 1 minute.';
   }catch(e){notice='Save failed: '+(e.message||e)}
   busy=false;render();
@@ -365,7 +412,7 @@ function resizeImage(file,cb){
 function moveTo(from,to){
   to=Math.max(0,Math.min(levels.length-1,to));
   if(from===to)return;
-  var l=levels.splice(from,1)[0];levels.splice(to,0,l);save();
+  var l=levels.splice(from,1)[0];levels.splice(to,0,l);logChange('move',listTag()+l[0]+' moved from #'+(from+1)+' to #'+(to+1));save();
 }
 
 /* ---- packs + players ---- */
@@ -401,15 +448,16 @@ function computePlayers(usePacks){
 }
 
 /* ---- chrome ---- */
+function navIslands(){var r=ISLANDS.map(function(i){return i.slice()});if(isAdmin())r[1].push(['review','Review'+(queue.length?' ('+queue.length+')':'')]);return r}
 var ISLANDS=[
-  [['challenges','Challenge list'],['packs','Packs']],
-  [['players:demons','Demon leaderboard'],['players:challenges','Challenge leaderboard']],
+  CHALLENGES_ON?[['list','Demon list'],['challenges','Challenge list'],['players:demons','Demon leaderboard'],['players:challenges','Challenge leaderboard'],['packs','Packs'],['changelog','Changelog']]
+               :[['list','Demon list'],['players:demons','Leaderboard'],['packs','Packs'],['changelog','Changelog']],
   [['guides','Guidelines'],['submit','Submit'],['suggest','Suggestions']]
 ];
 function go(t){tab=t;q='';notice='';openIdx=-1;render();window.scrollTo(0,0)}
 function renderNav(){
   nav.textContent='';
-  ISLANDS.forEach(function(isl){
+  navIslands().forEach(function(isl){
     nav.appendChild(el('div',{class:'island'},isl.map(function(t){
       var parts=t[0].split(':'),isLb=parts[0]==='players';
       var cur=isLb?(tab==='players'&&lbMode===parts[1]):tab===parts[0];
@@ -515,6 +563,9 @@ function modal(){
             files.push([vp,vd,true]);jb.vv[1]=vp;
           }
           err.textContent='';
+          (function(){var oN=levels[idx][1].map(function(v){return v[0]}),nN=out.map(function(v){return v[0]});
+            nN.forEach(function(n){if(oN.indexOf(n)<0)logChange('record',listTag()+n+' beat '+levels[idx][0])});
+            oN.forEach(function(n){if(nN.indexOf(n)<0)logChange('remove',listTag()+n+' was removed from '+levels[idx][0])})})();
           levels[idx][1]=out;
           if(pending){var tp='thumbs/'+(lkey(levels[idx][0]).slice(0,24)||'level')+'-'+Date.now().toString(36)+'.jpg';files.push([tp,pending,true]);levels[idx][2]=tp;thumbCache[tp]='data:image/jpeg;base64,'+pending;delete pend[pkey]}
           else if(tv||!(levels[idx][2]&&!/^https:/i.test(levels[idx][2])))levels[idx][2]=tv||null;
@@ -546,7 +597,7 @@ function viewList(){
   if(isAdmin()&&editMode){
     var nn=el('input',{placeholder:'New '+one+' name','aria-label':'New '+one+' name'});
     wrap.appendChild(el('div',{class:'box pad',style:'margin-bottom:20px'},[el('h4',{text:'Add a '+one,style:'margin:0 0 10px;font-size:13px;color:var(--mute)'}),nn,
-      el('div',{class:'actions'},[el('button',{class:'btn main',text:'Add '+one,on:{click:function(){var n=nn.value.trim();if(!n)return;levels.push([n,[],null]);save()}}})]),
+      el('div',{class:'actions'},[el('button',{class:'btn main',text:'Add '+one,on:{click:function(){var n=nn.value.trim();if(!n)return;levels.push([n,[],null]);logChange('add',listTag()+n+' was added at #'+levels.length);save()}}})]),
       el('p',{class:'hint',text:'To change the place of a '+one+', drag it by the ⠿ handle, or type the new place number and press Enter.'})]));
   }
   wrap.appendChild(listBox);f.appendChild(wrap);
@@ -585,8 +636,8 @@ function viewList(){
         place.addEventListener('change',function(){var to=parseInt(place.value,10);if(isNaN(to)){place.value=String(i+1);return}moveTo(i,to-1)});
         var n=el('input',{class:'nm',value:l[0],'aria-label':'Level name'});
         item.appendChild(el('div',{class:'etools'},[handle,place,n,
-          el('button',{class:'sbtn',text:'Save name',on:{click:function(){var t=n.value.trim();if(!t)return;var old=l[0];levels[i][0]=t;var files=[[listFile,levelsText()]];if(listFile==='levels.json'&&renameInPacks(old,t))files.push(['packs.json',packsText()]);saveFiles(files)}}}),
-          el('button',{class:'sbtn del',text:'Delete',on:{click:function(){if(confirm('Delete "'+l[0]+'"?')){levels.splice(i,1);save()}}}})]));
+          el('button',{class:'sbtn',text:'Save name',on:{click:function(){var t=n.value.trim();if(!t)return;var old=l[0];levels[i][0]=t;if(old!==t)logChange('rename',listTag()+old+' was renamed to '+t);var files=[[listFile,levelsText()]];if(listFile==='levels.json'&&renameInPacks(old,t))files.push(['packs.json',packsText()]);saveFiles(files)}}}),
+          el('button',{class:'sbtn del',text:'Delete',on:{click:function(){if(confirm('Delete "'+l[0]+'"?')){levels.splice(i,1);logChange('remove',listTag()+l[0]+' was removed (was #'+(i+1)+')');save()}}}})]));
       }
       listBox.appendChild(item);
     });
@@ -598,9 +649,9 @@ function viewList(){
 function viewPlayers(){
   var players=computePlayers(lbMode==='demons');
   var f=document.createDocumentFragment();
-  if(!players.length){f.appendChild(el('h2',{class:'t',text:'Leaderboard'}));f.appendChild(el('div',{class:'seg'},[['demons','Demons'],['challenges','Challenges']].map(function(m){return el('button',{type:'button',text:m[1],'aria-pressed':lbMode===m[0],on:{click:function(){lbMode=m[0];selPlayer='';render()}}})})));f.appendChild(el('p',{class:'empty',text:'No players yet.'}));return f}
+  if(!players.length){f.appendChild(el('h2',{class:'t',text:'Leaderboard'}));f.appendChild(el('div',{class:'seg',style:CHALLENGES_ON?'':'display:none'},[['demons','Demons'],['challenges','Challenges']].map(function(m){return el('button',{type:'button',text:m[1],'aria-pressed':lbMode===m[0],on:{click:function(){lbMode=m[0];selPlayer='';render()}}})})));f.appendChild(el('p',{class:'empty',text:'No players yet.'}));return f}
   if(!selPlayer||!players.some(function(p){return p.key===selPlayer}))selPlayer=players[0].key;
-  var seg=el('div',{class:'seg'},[['demons','Demons'],['challenges','Challenges']].map(function(m){
+  var seg=el('div',{class:'seg',style:CHALLENGES_ON?'':'display:none'},[['demons','Demons'],['challenges','Challenges']].map(function(m){
     return el('button',{type:'button',text:m[1],'aria-pressed':lbMode===m[0],on:{click:function(){lbMode=m[0];selPlayer='';pq='';render()}}});
   }));
   var left=el('div',{class:'box'},[el('h2',{class:'t',text:'Leaderboard'}),seg]);
@@ -796,53 +847,147 @@ function applyPrefs(){
   ['thumbs','victors','points','medals','mobile','sticky'].forEach(function(k){root.setAttribute('data-'+k,prefs[k]===false?'off':'on')});
 }
 function viewSettings(){
-  var kids=[];
-  /* appearance */
+  function row(title,desc,ctrl){return el('div',{class:'srow'},[el('div',{class:'stx'},[el('b',{text:title})].concat(desc?[el('small',{text:desc})]:[])),ctrl])}
+  function section(name,rows){return el('div',{class:'sec'},[el('h4',{text:name}),el('div',{class:'scard'},rows)])}
+  function seg(opts,key){
+    var btns=opts.map(function(o){var bt=el('button',{type:'button',text:o[1],'aria-pressed':prefs[key]===o[0],on:{click:function(){prefs[key]=o[0];savePrefs();applyPrefs();btns.forEach(function(x){x.b.setAttribute('aria-pressed',String(x.v===o[0]))})}}});return {b:bt,v:o[0]}});
+    return el('div',{class:'seg'},btns.map(function(x){return x.b}));
+  }
+  function toggle(key,title,desc){
+    var cb=el('input',{type:'checkbox','aria-label':title});cb.checked=prefs[key]!==false;
+    cb.addEventListener('change',function(){prefs[key]=cb.checked;savePrefs();applyPrefs()});
+    return el('label',{class:'srow'},[el('div',{class:'stx'},[el('b',{text:title}),el('small',{text:desc})]),el('span',{class:'sw'},[cb,el('i')])]);
+  }
   var accIn=el('input',{type:'color',value:okHex(prefs.acc)?prefs.acc:'#6ea0ff','aria-label':'Accent colour'});
   var bgIn=el('input',{type:'color',value:okHex(prefs.bg)?prefs.bg:'#171a20','aria-label':'Background colour'});
   accIn.addEventListener('input',function(){prefs.acc=accIn.value;savePrefs();applyPrefs()});
   bgIn.addEventListener('input',function(){prefs.bg=bgIn.value;savePrefs();applyPrefs()});
-  var sw=el('div',{class:'swatches'},PRESETS.map(function(p){
-    return el('button',{class:'swatch',type:'button',on:{click:function(){prefs.bg=p[1];prefs.acc=p[2];savePrefs();applyPrefs();render()}}},
-      [el('i',{style:'background:'+(p[2]||'#6ea0ff')+';border-color:'+(p[1]||'#171a20')}),document.createTextNode(p[0])]);
+  var themes=el('div',{class:'themes'},PRESETS.map(function(p){
+    var on=(prefs.bg||null)===p[1]&&(prefs.acc||null)===p[2];
+    return el('button',{class:'theme',type:'button','aria-pressed':on,title:p[0],on:{click:function(){prefs.bg=p[1];prefs.acc=p[2];savePrefs();applyPrefs();render()}}},
+      [el('i',{style:'background:linear-gradient(135deg,'+(p[1]||'#171a20')+' 50%,'+(p[2]||'#6ea0ff')+' 50%)'}),document.createTextNode(p[0])]);
   }));
-  kids.push(el('div',{class:'box pad',style:'margin-bottom:20px'},[
-    el('h3',{class:'gh',style:'margin-top:0',text:'Colours'}),
-    el('p',{class:'hint',text:'Pick a preset or choose your own colours.'}),sw,
-    el('div',{class:'cpick'},[el('label',{},[accIn,document.createTextNode('Accent colour')]),el('label',{},[bgIn,document.createTextNode('Background colour')])]),
-    el('label',{text:'Text size'}),
-    (function(){var sel=el('select',{'aria-label':'Text size'},[el('option',{value:'small',text:'Small'}),el('option',{value:'normal',text:'Normal'}),el('option',{value:'large',text:'Large'})]);sel.value=prefs.size;sel.addEventListener('change',function(){prefs.size=sel.value;savePrefs();applyPrefs()});return sel})()
+  var out=[];
+  out.push(section('Appearance',[
+    el('div',{class:'srow col'},[el('div',{class:'stx'},[el('b',{text:'Theme'}),el('small',{text:'Pick a preset, or choose your own colours below.'})]),themes]),
+    row('Accent colour','Buttons, links and highlights',accIn),
+    row('Background colour','The panels and text adjust to match',bgIn),
+    row('Text size','',seg([['small','Small'],['normal','Normal'],['large','Large']],'size'))
   ]));
-  /* view */
-  function opt(key,text){var cb=el('input',{type:'checkbox'});cb.checked=prefs[key]!==false;cb.addEventListener('change',function(){prefs[key]=cb.checked;savePrefs();applyPrefs()});return el('label',{class:'opt'},[cb,document.createTextNode(text)])}
-  var lay=el('select',{'aria-label':'How levels are shown'},[el('option',{value:'cards',text:'Cards (large, one per row)'}),el('option',{value:'compact',text:'Compact list (smaller rows)'}),el('option',{value:'grid',text:'Grid (several per row)'})]);
-  lay.value=prefs.layout;lay.addEventListener('change',function(){prefs.layout=lay.value;savePrefs();applyPrefs()});
-  kids.push(el('div',{class:'box pad',style:'margin-bottom:20px'},[
-    el('h3',{class:'gh',style:'margin-top:0',text:'View'}),
-    el('label',{text:'How levels are shown'}),lay,
-    opt('thumbs','Show thumbnails'),opt('victors','Show who beat each level'),opt('points','Show points'),
-    opt('medals','Gold, silver and bronze for the top 3'),opt('mobile','Show 📱 mobile badges'),opt('sticky','Keep the search bar on screen while scrolling')
+  out.push(section('Levels',[
+    row('Layout','How the level list is shown',seg([['cards','Cards'],['compact','Compact'],['grid','Grid']],'layout')),
+    toggle('thumbs','Thumbnails','Show the picture on each level'),
+    toggle('victors','Victors','Show who beat each level'),
+    toggle('points','Points','Show the points each level gives'),
+    toggle('medals','Top 3 colours','Gold, silver and bronze for the first three places'),
+    toggle('mobile','Mobile badges','Show 📱 next to mobile players and completions'),
+    toggle('sticky','Sticky search','Keep the search bar on screen while scrolling')
   ]));
-  kids.push(el('div',{class:'box pad',style:'margin-bottom:20px'},[
-    el('p',{class:'hint',style:'margin:0 0 12px',text:'These settings are saved on this device only and do not change the site for anyone else.'}),
-    el('button',{class:'btn del',type:'button',text:'Reset all settings',on:{click:function(){prefs=loadPrefs();for(var k in PREF_DEF)prefs[k]=PREF_DEF[k];savePrefs();applyPrefs();render()}}})
-  ]));
+  out.push(el('div',{class:'sec'},[el('div',{class:'scard'},[
+    el('div',{class:'srow'},[el('div',{class:'stx'},[el('b',{text:'Reset view settings'}),el('small',{text:'Saved on this device only. Nobody else sees your settings.'})]),
+      el('button',{class:'btn del',type:'button',text:'Reset',on:{click:function(){for(var k in PREF_DEF)prefs[k]=PREF_DEF[k];savePrefs();applyPrefs();render()}}})])])]));
   /* admin */
-  var adminBox;
   if(isAdmin()){
-    adminBox=el('div',{class:'box pad'},[el('h3',{class:'gh',style:'margin-top:0',text:'Admin'}),
-      el('p',{class:'hint',text:'Admin mode is on. You can edit lists, victors, packs and guidelines.'}),
-      el('button',{class:'btn',type:'button',text:'Log out',on:{click:function(){localStorage.removeItem('gh_token');token='';editMode=false;editPacks=false;editGuides=false;notice='Logged out of admin mode.';render()}}})]);
+    out.push(section('Admin',[row('Admin mode is on','You can edit lists, victors, packs and guidelines',
+      el('button',{class:'btn',type:'button',text:'Log out',on:{click:function(){localStorage.removeItem('gh_token');token='';editMode=false;editPacks=false;editGuides=false;notice='Logged out of admin mode.';render()}}}))]));
+    var okWh=function(u){return !u||/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(u)};
+    var w1=el('input',{class:'wh',value:DISCORD_URL,placeholder:'https://discord.com/api/webhooks/...','aria-label':'Discord webhook for records'});
+    var w2=el('input',{class:'wh',value:DISCORD_SUGGEST,placeholder:'Empty = same channel as records','aria-label':'Discord webhook for suggestions'});
+    var we=el('p',{class:'hint',role:'alert',style:'margin:0'});
+    out.push(section('Discord',[
+      row('Record submissions','Webhook for the Submit tab',w1),
+      row('Suggestions','Webhook for the Suggestions tab',w2),
+      el('div',{class:'srow'},[el('div',{class:'stx'},[el('small',{text:'Anyone who views the site source can see these links, so use private channels.'}),we]),
+        el('button',{class:'btn main',type:'button',text:'Save',on:{click:function(){
+          var a1=w1.value.trim(),a2=w2.value.trim();
+          if(!okWh(a1)||!okWh(a2)){we.textContent='That is not a Discord webhook link.';return}
+          DISCORD_URL=a1;DISCORD_SUGGEST=a2;
+          saveFiles([['config.json',JSON.stringify({submit:a1,suggest:a2},null,1)]]);
+        }}})])
+    ]));
   }else{
     var ti=el('input',{type:'password',placeholder:'GitHub token',autocomplete:'off','aria-label':'GitHub token'});
     var login=function(){var t=ti.value.trim();if(!t)return;token=t;try{localStorage.setItem('gh_token',token)}catch(e){}notice='Admin mode is on.';render()};
     ti.addEventListener('keydown',function(e){if(e.key==='Enter')login()});
-    adminBox=el('div',{class:'box pad'},[el('h3',{class:'gh',style:'margin-top:0',text:'Admin log in'}),
-      el('p',{class:'hint',text:'Only for the people who run the list. Paste your GitHub token. It is saved only in this browser.'}),ti,
-      el('div',{class:'actions',style:'margin-top:12px'},[el('button',{class:'btn main',type:'button',text:'Log in',on:{click:login}})])]);
+    out.push(section('Admin log in',[el('div',{class:'srow'},[el('div',{class:'stx'},[el('b',{text:'GitHub token'}),el('small',{text:'Only for the people who run the list. Saved only in this browser.'})]),ti,el('button',{class:'btn main',type:'button',text:'Log in',on:{click:login}})])]));
   }
-  kids.push(adminBox);
-  return el('div',{class:'narrow'},[el('h2',{class:'t',style:'text-align:left;font-size:28px;margin-bottom:16px',text:'Settings'})].concat(kids));
+  return el('div',{class:'narrow'},[el('h2',{class:'t',style:'text-align:left;font-size:28px;margin-bottom:20px',text:'Settings'})].concat(out));
+}
+function viewChangelog(){
+  var f=el('div',{class:'narrow'},[el('h2',{class:'t',style:'text-align:left;font-size:28px;margin-bottom:4px',text:'Changelog'}),
+    el('p',{class:'lead',style:'margin-top:0',text:'Recent changes to the list: new records, levels added, removed or moved.'})]);
+  if(!changelog.length){f.appendChild(el('p',{class:'empty',text:'No changes recorded yet.'}));return f}
+  var ICON={record:'🏆',move:'↕',add:'➕',remove:'➖',rename:'✏️'},last='';
+  changelog.slice(0,clShown).forEach(function(e){
+    var d=new Date(e.t),ds=isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    if(ds!==last){f.appendChild(el('div',{class:'cl-day',text:ds}));last=ds}
+    f.appendChild(el('div',{class:'cl-item'},[el('span',{class:'cl-ico','aria-hidden':'true',text:ICON[e.k]||'•'}),el('span',{class:'cl-tx',text:e.x}),
+      el('span',{class:'cl-tm',text:isNaN(d)?'':d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})]));
+  });
+  if(changelog.length>clShown)f.appendChild(el('div',{class:'actions',style:'margin-top:14px'},[el('button',{class:'btn',type:'button',text:'Show more',on:{click:function(){clShown+=40;render()}}})]));
+  return f;
+}
+function parseRec(line){
+  line=line.replace(/`/g,'').trim();if(!line)return null;
+  var p=line.split('|').map(function(x){return x.trim()});
+  if(p[0].toUpperCase()==='REC')p.shift();
+  if(p.length<4||!p[0]||!p[1])return null;
+  return {player:p[0],level:p[1],id:p[2]||'',url:p[3]||'',list:/challenge/i.test(p[4]||'')?'Challenge list':'Demon list',mobile:false};
+}
+function listFor(q){return (q.list==='Challenge list'&&CHALLENGES_ON)?lists.c:lists.d}
+function findLv(q){var a=listFor(q),k=lkey(q.level);for(var i=0;i<a.length;i++)if(lkey(a[i][0])===k)return i;return -1}
+function approveItem(q){
+  if(busy)return;
+  var arr=listFor(q),i=findLv(q);if(i<0)return;
+  var vi=arr[i][1];
+  if(!vi.some(function(v){return vkey(v[0])===vkey(q.player)})){
+    var vv=[q.player,q.url];if(q.mobile)vv.push(true);vi.push(vv);
+    if(!arr[i][3]&&/^\d{1,12}$/.test(q.id)){arr[i].length=Math.max(arr[i].length,3);arr[i][3]=q.id}
+    logChange('record',(arr===lists.c?'[Challenge] ':'')+q.player+' beat '+arr[i][0]+(q.mobile?' (on mobile)':''));
+  }
+  queue.splice(queue.indexOf(q),1);saveQueue();
+  saveFiles([[arr===lists.c?'challenges.json':'levels.json',listText(arr)]]);
+}
+function viewReview(){
+  if(!isAdmin())return el('div',{class:'narrow'},[el('div',{class:'box pad'},[el('h2',{class:'t',style:'text-align:left;font-size:28px',text:'Review'}),el('p',{class:'lead',text:'This page is for admins. Log in from Settings.'})])]);
+  var f=el('div',{class:'narrow'},[el('h2',{class:'t',style:'text-align:left;font-size:28px;margin-bottom:4px',text:'Review'}),
+    el('p',{class:'lead',style:'margin-top:0',text:'Approve submitted records and they are added to the level and the changelog for you.'})]);
+  var msg=el('p',{class:'hint',role:'alert'});
+  var ta=el('textarea',{rows:'3',placeholder:'Paste the line(s) from Discord, one per line\nREC|Player|Level|123456|https://youtu.be/...|Demon list','aria-label':'Pasted submissions'});
+  var dl=el('datalist',{id:'rvl'});listFor({list:'Demon list'}).forEach(function(l){dl.appendChild(el('option',{value:l[0]}))});
+  var mp=el('input',{placeholder:'Player'}),ml=el('input',{list:'rvl',placeholder:'Level'}),mu=el('input',{type:'url',placeholder:'Video link'});
+  function addItem(q){if(!okLink(q.url)&&q.url)q.badLink=true;queue.push(q)}
+  f.appendChild(el('div',{class:'sec'},[el('h4',{text:'Add to queue'}),el('div',{class:'scard'},[
+    el('div',{class:'srow col'},[el('div',{class:'stx'},[el('b',{text:'Paste from Discord'}),el('small',{text:'Copy the line in the code block under a submission.'})]),ta,
+      el('div',{class:'actions'},[el('button',{class:'btn main',type:'button',text:'Add to queue',on:{click:function(){
+        var n=0;ta.value.split('\n').forEach(function(ln){var q=parseRec(ln);if(q){addItem(q);n++}});
+        if(!n){msg.textContent='No valid lines found. Expected REC|player|level|id|link|list.';return}
+        saveQueue();ta.value='';render();}}})])]),
+    el('div',{class:'srow col'},[el('div',{class:'stx'},[el('b',{text:'Or add one by hand'})]),mp,ml,mu,
+      el('div',{class:'actions'},[el('button',{class:'btn',type:'button',text:'Add',on:{click:function(){
+        var a=mp.value.trim(),b=ml.value.trim(),c=mu.value.trim();
+        if(!a||!b||!okLink(c)){msg.textContent='Enter the player, the level and a video link starting with https://';return}
+        addItem({player:a,level:b,id:'',url:c,list:'Demon list',mobile:false});saveQueue();render();}}})]),dl]),
+    el('div',{class:'srow'},[msg])])]));
+  var items=[];
+  queue.forEach(function(q){
+    var i=findLv(q),arr=listFor(q),dup=i>=0&&arr[i][1].some(function(v){return vkey(v[0])===vkey(q.player)});
+    var info;
+    if(i<0)info=el('small',{class:'qbad',text:'Level not found on the list. Check the spelling.'});
+    else if(dup)info=el('small',{class:'qbad',text:'Already a victor of '+arr[i][0]+' (#'+(i+1)+').'});
+    else info=el('small',{text:arr[i][0]+' is #'+(i+1)+(q.id?' · ID '+q.id:'')});
+    var left=el('div',{class:'stx'},[el('b',{text:q.player+' → '+q.level}),info,
+      (okLink(q.url)?el('a',{class:'qlink',href:q.url,target:'_blank',rel:'noopener noreferrer',text:'Watch video ↗'}):el('small',{class:'qbad',text:'Video link is missing or not https.'}))]);
+    var cb=el('input',{type:'checkbox'});cb.checked=!!q.mobile;cb.addEventListener('change',function(){q.mobile=cb.checked;saveQueue()});
+    var ok=el('button',{class:'btn main',type:'button',text:'Approve',on:{click:function(){approveItem(q)}}});
+    if(i<0||dup||!okLink(q.url))ok.disabled=true;
+    var rej=el('button',{class:'btn del',type:'button',text:dup?'Dismiss':'Reject',on:{click:function(){queue.splice(queue.indexOf(q),1);saveQueue();render()}}});
+    items.push(el('div',{class:'srow'},[left,el('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end'},[el('label',{class:'mobtog'},[cb,document.createTextNode('📱 Mobile')]),ok,rej])]));
+  });
+  f.appendChild(el('div',{class:'sec'},[el('h4',{text:'Queue ('+queue.length+')'}),
+    el('div',{class:'scard'},items.length?items:[el('div',{class:'srow'},[el('div',{class:'stx'},[el('small',{text:'Nothing waiting for review.'})])])])]));
+  f.appendChild(el('p',{class:'hint',text:'The queue is saved in this browser only. Approving saves to GitHub.'}));
+  return f;
 }
 function viewSuggest(){
   var p=el('input',{placeholder:'Your nickname',maxlength:'60','aria-label':'Nickname'});
@@ -850,7 +995,7 @@ function viewSuggest(){
     el('option',{value:'Level placement',text:'Move a level (change its placement)'}),
     el('option',{value:'Add a level',text:'Add a new level to a list'}),
     el('option',{value:'Other',text:'Something else (rules, site, ideas)'})]);
-  var which=el('select',{'aria-label':'Which list'},[el('option',{value:'Demon list',text:'Demon list'}),el('option',{value:'Challenge list',text:'Challenge list'})]);
+  var which=el('select',{'aria-label':'Which list'},[el('option',{value:'Demon list',text:'Demon list'})].concat(CHALLENGES_ON?[el('option',{value:'Challenge list',text:'Challenge list'})]:[]));
   var lv=el('input',{list:'slv',placeholder:'Type a level name'});
   var dl=el('datalist',{id:'slv'});
   function fillDl(){dl.textContent='';(which.value==='Demon list'?lists.d:lists.c).forEach(function(l){dl.appendChild(el('option',{value:l[0]}))})}
@@ -858,10 +1003,10 @@ function viewSuggest(){
   var wl=el('label',{text:'Level'}),wlist=el('label',{text:'List'}),wp=el('label',{text:'Where should it be placed?'});
   var pl=el('input',{placeholder:'e.g. #5, or between Hyper Paradox and Bxy'});
   var t=el('textarea',{rows:'6',maxlength:'1500',placeholder:'Explain your reasoning: why should it move or be added?'});
-  var m=el('p',{class:'hint',role:'status',style:'margin-top:14px',text:(FORM_URL||DISCORD_URL)?'':'Suggestions are not set up yet by the admin.'});
+  var m=el('p',{class:'hint',role:'status',style:'margin-top:14px',text:(FORM_URL||sugUrl())?'':'Suggestions are not set up yet by the admin.'});
   function sync(){
     var other=type.value==='Other',mv=type.value==='Level placement';
-    wlist.style.display=other?'none':'';which.style.display=other?'none':'';lv.style.display=other?'none':'';wl.style.display=other?'none':'';
+    wlist.style.display=(other||!CHALLENGES_ON)?'none':'';which.style.display=(other||!CHALLENGES_ON)?'none':'';lv.style.display=other?'none':'';wl.style.display=other?'none':'';
     pl.style.display=other?'none':'';wp.style.display=other?'none':'';
     wp.textContent=mv?'Where should it be placed?':'Where should it be placed? (optional)';
   }
@@ -872,13 +1017,13 @@ function viewSuggest(){
     if(!other&&!lvv){m.textContent='Enter the level name.';return}
     if(type.value==='Level placement'&&!plv){m.textContent='Say where the level should be placed.';return}
     if(tv.length<5){m.textContent='Write your reasoning first.';return}
-    if(!(FORM_URL||DISCORD_URL)){m.textContent='Suggestions are not set up yet by the admin.';return}
+    if(!(FORM_URL||sugUrl())){m.textContent='Suggestions are not set up yet by the admin.';return}
     var cur='';
     if(!other){var arr=which.value==='Demon list'?lists.d:lists.c;for(var i=0;i<arr.length;i++){if(lkey(arr[i][0])===lkey(lvv)){cur='#'+(i+1);break}}}
     b.disabled=true;
     try{
       var r;
-      if(DISCORD_URL){
+      if(sugUrl()){
         var cut=function(x,n){x=String(x);return x.length>n?x.slice(0,n-1)+'…':x};
         var fields=[{name:'From',value:cut(pv,200),inline:true},{name:'Type',value:type.value,inline:true}];
         if(!other){
@@ -886,7 +1031,7 @@ function viewSuggest(){
           fields.push({name:'Current placement',value:cur||'Not on the list',inline:true});
           if(plv)fields.push({name:'Suggested placement',value:cut(plv,500),inline:true});
         }
-        r=await fetch(DISCORD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        r=await fetch(sugUrl(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
           username:'Suggestions',allowed_mentions:{parse:[]},
           embeds:[{title:'New suggestion: '+type.value,description:cut(tv,3900),color:0xf5a623,timestamp:new Date().toISOString(),fields:fields}]})});
       }else{
@@ -906,12 +1051,16 @@ function viewSubmit(){
   var p=el('input',{placeholder:'Your nickname'});
   var s=el('input',{list:'lv',placeholder:'Type a level name'});
   var dl=el('datalist',{id:'lv'});lists.d.concat(lists.c).forEach(function(l){dl.appendChild(el('option',{value:l[0]}))});
-  var which=el('select',{'aria-label':'Which list'},[el('option',{value:'Demon list',text:'Demon list'}),el('option',{value:'Challenge list',text:'Challenge list'})]);
+  var which=el('select',{'aria-label':'Which list'},[el('option',{value:'Demon list',text:'Demon list'})].concat(CHALLENGES_ON?[el('option',{value:'Challenge list',text:'Challenge list'})]:[]));
+  var idf=el('input',{inputmode:'numeric',placeholder:'Level ID (numbers only)',maxlength:'12','aria-label':'Level ID'});
+  function fillId(){var k=lkey(s.value);var arr=lists.d.concat(lists.c);for(var i=0;i<arr.length;i++){if(lkey(arr[i][0])===k&&arr[i][3]){idf.value=arr[i][3];return}}}
+  s.addEventListener('change',fillId);s.addEventListener('input',fillId);
   var u=el('input',{type:'url',placeholder:'https://youtube.com/...'});
   var m=el('p',{class:'hint',role:'status',style:'margin-top:14px',text:(FORM_URL||DISCORD_URL)?'':'Submissions are not set up yet by the admin.'});
   var b=el('button',{class:'btn main',text:'Submit record',on:{click:async function(){
-    var pv=p.value.trim(),lv=s.value.trim(),uv=u.value.trim();
-    if(!pv||!lv||!okLink(uv)){m.textContent='Fill in your nickname, the level, and a video link (starting with https://).';return}
+    var pv=p.value.trim(),lv=s.value.trim(),uv=u.value.trim(),iv=idf.value.trim();
+    if(!pv||!lv||!okLink(uv)){m.textContent='Fill in your nickname, the level, the level ID and a video link (starting with https://).';return}
+    if(!/^\d{1,12}$/.test(iv)){m.textContent='The level ID is required and must be numbers only.';return}
     if(!(FORM_URL||DISCORD_URL)){m.textContent='Submissions are not set up yet by the admin.';return}
     b.disabled=true;
     try{
@@ -920,36 +1069,37 @@ function viewSubmit(){
         var cut=function(t,n){t=String(t);return t.length>n?t.slice(0,n-1)+'…':t};
         r=await fetch(DISCORD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
           username:'Record submissions',allowed_mentions:{parse:[]},
-          content:'New record submitted: '+uv,
+          content:'New record submitted: '+uv+'\nCopy this line into Review:\n```\n'+['REC',pv,lv,iv,uv,which.value].map(function(x){return String(x).replace(/[|`\r\n]+/g,' ').trim()}).join('|')+'\n```',
           embeds:[{title:'New record submission',color:0x6ea0ff,timestamp:new Date().toISOString(),fields:[
             {name:'Player',value:cut(pv,1000),inline:true},
             {name:'List',value:which.value,inline:true},
-            {name:'Level',value:cut(lv,1000),inline:false},
+            {name:'Level',value:cut(lv,1000),inline:true},
+            {name:'Level ID',value:iv,inline:true},
             {name:'Video',value:cut(uv,1000),inline:false}]}]})});
       }else{
-        r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({player:pv,list:which.value,level:lv,video:uv})});
+        r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({player:pv,list:which.value,level:lv,level_id:iv,video:uv})});
       }
       if(!r.ok)throw new Error('Error '+r.status);
-      m.textContent='Submitted! Your record will be reviewed.';p.value='';s.value='';u.value='';
+      m.textContent='Submitted! Your record will be reviewed.';p.value='';s.value='';u.value='';idf.value='';
     }catch(e){m.textContent='Submit failed: '+(e.message||e)}
     b.disabled=false;
   }}});
   return el('div',{class:'narrow'},[el('div',{class:'box pad'},[el('h2',{class:'t',style:'text-align:left;font-size:28px',text:'Submit a record'}),
     el('p',{class:'lead',text:'Send us your completion and we will review it.'}),
-    el('label',{text:'Player'}),p,el('label',{text:'List'}),which,el('label',{text:'Level or challenge'}),s,dl,el('label',{text:'Video of your completion (YouTube, TikTok or Medal)'}),u,el('div',{class:'actions',style:'margin-top:20px'},[b]),m])]);
+    el('label',{text:'Player'}),p,el('label',{text:'List',style:CHALLENGES_ON?'':'display:none'}),(function(){if(!CHALLENGES_ON)which.style.display='none';return which})(),el('label',{text:CHALLENGES_ON?'Level or challenge':'Level'}),s,dl,el('label',{text:'Level ID'}),idf,el('label',{text:'Video of your completion (YouTube, TikTok or Medal)'}),u,el('div',{class:'actions',style:'margin-top:20px'},[b]),m])]);
 }
 function render(){
+  if(!CHALLENGES_ON){if(tab==='challenges')tab='list';lbMode='demons'}
   var useC=(tab==='challenges')||(tab==='players'&&lbMode==='challenges');
   levels=useC?lists.c:lists.d;listFile=useC?'challenges.json':'levels.json';
   renderNav();renderFooter();setHH();app.textContent='';
   if(notice)app.appendChild(el('div',{class:'notice narrow',role:'alert',text:notice}));
-  app.appendChild((tab==='list'||tab==='challenges')?viewList():tab==='players'?viewPlayers():tab==='packs'?viewPacks():tab==='guides'?viewGuides():tab==='suggest'?viewSuggest():tab==='settings'?viewSettings():viewSubmit());
+  app.appendChild((tab==='list'||tab==='challenges')?viewList():tab==='players'?viewPlayers():tab==='packs'?viewPacks():tab==='guides'?viewGuides():tab==='suggest'?viewSuggest():tab==='settings'?viewSettings():tab==='changelog'?viewChangelog():tab==='review'?viewReview():viewSubmit());
   if(openIdx>=0&&(tab==='list'||tab==='challenges')){var m=modal();if(m)app.appendChild(m)}
 }
 applyPrefs();
 function setHH(){var h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
 window.addEventListener('resize',setHH);window.addEventListener('load',setHH);
-document.getElementById('brand').addEventListener('click',function(){go('list')});
 document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openIdx>=0)closeModal()});
 render();
@@ -957,7 +1107,9 @@ fetch('packs.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.jso
 fetch('players.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var o={};((d&&d.mobile)||[]).forEach(function(n){o[vkey(n)]=String(n)});mobilePlayers=o;render()}).catch(function(){});
 fetch('guidelines.txt?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.trim()&&!/^\s*<!doctype html/i.test(t)){guides=t;render()}}).catch(function(){});
 fetch('levels.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){lists.d=normalize(d);render()}).catch(function(){notice='Could not load the list (levels.json).';render()});
-fetch('challenges.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(Array.isArray(d)){lists.c=normalize(d);render()}}).catch(function(){});
+fetch('changelog.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(Array.isArray(d)){changelog=d.filter(function(e){return e&&typeof e.x==='string'&&typeof e.t==='string'});render()}}).catch(function(){});
+fetch('config.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&typeof d.submit==='string'&&d.submit)DISCORD_URL=d.submit;if(d&&typeof d.suggest==='string')DISCORD_SUGGEST=d.suggest;render()}).catch(function(){});
+if(CHALLENGES_ON)fetch('challenges.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(Array.isArray(d)){lists.c=normalize(d);render()}}).catch(function(){});
 })();
 </script>
 </body>

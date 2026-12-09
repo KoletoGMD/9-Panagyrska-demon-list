@@ -114,6 +114,50 @@ html[data-layout=grid] .ttl{font-size:20px}
 .cl-tm{flex:none;color:var(--mute);font-size:13px}
 .qlink{color:var(--acc);font-weight:600}
 .qbad{color:var(--danger)}
+/* three-panel list */
+.lwrap{max-width:1280px;margin:0 auto}
+.lgrid{display:grid;grid-template-columns:300px minmax(0,1fr) 270px;gap:18px;align-items:start}
+.lp{padding:14px;position:sticky;top:calc(var(--hh,60px) + 10px);max-height:calc(100vh - var(--hh,60px) - 30px);display:flex;flex-direction:column;gap:12px}
+html[data-sticky=off] .lp{position:static;max-height:none}
+.lp .sfield{flex:1}
+.lhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lcount{font-size:12px;color:var(--mute);font-weight:600;margin:0 2px}
+.lrows{overflow:auto;display:flex;flex-direction:column;gap:6px;margin-right:-6px;padding-right:6px;min-height:0}
+.litem{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.litem .lrow{flex:1;min-width:0}
+.litem.over .lrow{border-color:var(--acc);border-style:dashed}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid transparent;background:var(--panel2);border-radius:10px;padding:10px 12px;color:var(--ink);font-weight:600;transition:background .12s,border-color .12s}
+.lrow:hover{background:var(--hover)}
+.lrow .rk{flex:none;min-width:34px;color:var(--mute);font-weight:700;font-variant-numeric:tabular-nums}
+.lrow .rk.r1{color:var(--gold)}.lrow .rk.r2{color:var(--silver)}.lrow .rk.r3{color:var(--bronze)}
+html[data-medals=off] .lrow .rk{color:var(--mute)}
+.lrow .nm2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow[aria-current=true]{background:var(--grad);color:var(--accink);border-color:transparent}
+.lrow[aria-current=true] .rk{color:var(--accink)}
+.letools{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:4px 2px 8px}
+.letools .place{width:64px}.letools .nm{flex:1;min-width:120px}
+.ldet h2{margin:0;font:700 clamp(22px,3vw,30px)/1.2 Outfit,system-ui,sans-serif}
+.ldet h2 .rk{color:var(--acc);margin-right:6px}
+.lplay{aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#000;margin:16px 0}
+.lplay iframe,.lplay video{width:100%;height:100%;border:0;display:block}
+.lthumb{display:block;aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:14px;margin:16px 0;background:var(--panel2)}
+.lthumb.ph{display:flex;align-items:center;justify-content:center;font:700 40px Outfit,system-ui,sans-serif;color:var(--mute)}
+.lstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:4px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center}
+.stat small{display:block;color:var(--acc);font:700 12px Outfit,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.stat b{display:block;font:700 26px Outfit,system-ui,sans-serif;margin-top:4px}
+.stat .sbtn{margin-top:6px}
+html[data-points=off] .spts{display:none}
+html[data-thumbs=off] .lthumb{display:none}
+.lvic h3{margin:0 0 12px;font:700 18px Outfit,system-ui,sans-serif}
+.vr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--panel2);border-radius:10px;margin-bottom:6px}
+.vr .vn{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.vr .vb{display:flex;gap:6px;flex:none}
+html[data-victors=off] .lvic{display:none}
+html[data-victors=off] .lgrid{grid-template-columns:300px minmax(0,1fr)}
+html[data-layout=compact] .lrow{padding:6px 10px;font-size:14px}
+@media (max-width:1000px){.lgrid,html[data-victors=off] .lgrid{grid-template-columns:280px minmax(0,1fr)}.lvic{grid-column:1/-1}}
+@media (max-width:720px){.lgrid,html[data-victors=off] .lgrid{grid-template-columns:1fr}.lp{position:static;max-height:46vh}}
 /* level cards */
 .stack{display:flex;flex-direction:column;gap:18px}
 .lcard{display:flex;gap:28px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 28px;box-shadow:var(--shadow);transition:border-color .15s,background .15s}
@@ -258,11 +302,12 @@ footer{border-top:1px solid var(--line);background:var(--bar);padding:26px 20px 
 var FORM_URL = '';
 // Discord webhook for submitted records (Discord channel > Edit Channel > Integrations > Webhooks > Copy Webhook URL).
 // Example: 'https://discord.com/api/webhooks/123456/abcdef'. If this is filled in, it is used instead of FORM_URL.
-var DISCORD_URL = 'https://discord.com/api/webhooks/1578712096932106390/1S6qtM0EzF0RzzQ18dDtioIwSVif-JemB8C6ifVwzCqRJ24N-b8u2XlyZyY7UQVi8Hq7';
+var DISCORD_URL = '';
 // Detected automatically from the address (username.github.io/repo). Fill in by hand for a custom domain:
 var OWNER = '', REPO = '';
-// Points: level #1 gives MAX_POINTS, each next level gives DECAY times the one before it
-var MAX_POINTS = 300, DECAY = 0.96;
+// Points: #1 gives MAX_POINTS (300 on the demon list, 150 on the challenge list).
+// The points fall smoothly (steeply at the top), and the last three levels give 3, 2 and 1 points.
+var MAX_POINTS = 300, MAX_POINTS_C = 150, CURVE = 1.8;
 // Default level packs (made up). Admins can edit packs on the site (Packs tab > Edit packs).
 // Once saved, packs live in packs.json and this list is only used when packs.json is missing.
 var DEFAULT_PACKS = [
@@ -303,10 +348,23 @@ if(!OWNER){OWNER=location.hostname.split('.')[0]}
 if(!REPO){REPO=location.pathname.split('/')[1]||(OWNER+'.github.io')}
 // Each level is [name, [[victorName, videoLink], ...], null]
 // Set to true to bring the challenge list back (its data stays in challenges.json).
-var CHALLENGES_ON=false;
+var CHALLENGES_ON=true;
 var DISCORD_SUGGEST='';
-var changelog=[],pendingLog=[],clShown=40,queue=[];
-try{var qq=JSON.parse(localStorage.getItem('queue')||'[]');if(Array.isArray(qq))queue=qq.filter(function(x){return x&&typeof x.player==='string'&&typeof x.level==='string'})}catch(e){}
+var changelog=[],pendingLog=[],clShown=40,queue=[],clEdit=-1,selIdx=0,playUrl='';
+var PENDING_URL='',remote=[],remoteState='idle',remoteErr='';
+var pendKey='';try{pendKey=localStorage.getItem('pend_key')||''}catch(e){}
+function okPending(u){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u||'')}
+function pendPost(obj){return fetch(PENDING_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)}).then(function(r){return r.json()})}
+function loadPending(){
+  if(!isAdmin()||!PENDING_URL||!pendKey||remoteState==='loading')return;
+  remoteState='loading';remoteErr='';
+  fetch(PENDING_URL+'?key='+encodeURIComponent(pendKey)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.ok)throw new Error(d&&d.error==='denied'?'Wrong secret key.':'Could not load pending submissions.');
+    remote=(d.items||[]).map(function(x){return {rid:String(x.id),player:String(x.player||''),level:String(x.level||''),id:String(x.levelId||''),url:String(x.video||''),list:/challenge/i.test(x.list||'')?'Challenge list':'Demon list',mobile:!!x.mobile,remote:true}}).filter(function(q){return q.player&&q.level});
+    remoteState='done';render();
+  }).catch(function(e){remoteState='error';remoteErr=(e&&e.message)||String(e);render()});
+}
+try{localStorage.removeItem('queue')}catch(e){}
 function saveQueue(){try{localStorage.setItem('queue',JSON.stringify(queue))}catch(e){}}
 function listTag(){return levels===lists.c?'[Challenge] ':''}
 function logChange(kind,text){pendingLog.push({t:new Date().toISOString(),k:kind,x:text})}
@@ -323,7 +381,14 @@ var MAX_VIDEO_MB=40;
 function okVid(u){return /^videos\/[\w.\-]+$/i.test(u||'')}
 function readB64(file){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||null)};r.onerror=function(){res(null)};r.readAsDataURL(file)})}
 function okThumb(u){return /^(https:\/\/[^\s]+|thumbs\/[\w.\-]+)$/i.test(u||'')}
-function ptsAt(i){return MAX_POINTS*Math.pow(DECAY,i)}
+function lbTitle(){return CHALLENGES_ON?(lbMode==='demons'?'Demon leaderboard':'Challenge leaderboard'):'Leaderboard'}
+function ptsAt(i){
+  var n=levels.length,r=i+1,max=(levels===lists.c)?MAX_POINTS_C:MAX_POINTS;
+  if(r>1&&r>n-3)return n-r+1;
+  var m=Math.max(1,n-3);
+  if(m===1)return max;
+  return 4+(max-4)*Math.pow(1-(r-1)/(m-1),CURVE);
+}
 function p2(p){return (Math.round(p*100)/100).toFixed(2)}
 function vkey(n){return String(n).trim().toLowerCase()}
 function lkey(n){return String(n).toLowerCase().replace(/[^a-z0-9]/g,'')}
@@ -448,13 +513,15 @@ function computePlayers(usePacks){
 }
 
 /* ---- chrome ---- */
-function navIslands(){var r=ISLANDS.map(function(i){return i.slice()});if(isAdmin())r[1].push(['review','Review'+(queue.length?' ('+queue.length+')':'')]);return r}
+function navIslands(){var r=ISLANDS.map(function(i){return i.slice()});if(isAdmin())r[2].push(['review','Review'+(remote.length?' ('+remote.length+')':'')]);return r}
 var ISLANDS=[
-  CHALLENGES_ON?[['list','Demon list'],['challenges','Challenge list'],['players:demons','Demon leaderboard'],['players:challenges','Challenge leaderboard'],['packs','Packs'],['changelog','Changelog']]
-               :[['list','Demon list'],['players:demons','Leaderboard'],['packs','Packs'],['changelog','Changelog']],
-  [['guides','Guidelines'],['submit','Submit'],['suggest','Suggestions']]
+  CHALLENGES_ON?[['list','Demon list'],['challenges','Challenge list'],['packs','Packs']]
+               :[['list','Demon list'],['packs','Packs']],
+  CHALLENGES_ON?[['players:demons','Demon leaderboard'],['players:challenges','Challenge leaderboard']]
+               :[['players:demons','Leaderboard']],
+  [['guides','Guidelines'],['submit','Submit'],['suggest','Suggestions'],['changelog','Changelog']]
 ];
-function go(t){tab=t;q='';notice='';openIdx=-1;render();window.scrollTo(0,0)}
+function go(t){tab=t;q='';notice='';openIdx=-1;selIdx=0;playUrl='';render();window.scrollTo(0,0)}
 function renderNav(){
   nav.textContent='';
   navIslands().forEach(function(isl){
@@ -587,20 +654,32 @@ function searchField(ph,val,onInput){
 }
 function viewList(){
   var one=levels===lists.c?'challenge':'level',many=levels===lists.c?'challenges':'levels';
+  if(selIdx<0||selIdx>=levels.length)selIdx=0;
   var f=document.createDocumentFragment();
-  var wrap=el('div',{class:'narrow listwrap'});
-  var listBox=el('div',{class:'stack'});
-  var sb=el('div',{class:'box searchbox'});
-  sb.appendChild(searchField('Search '+many+' or victors...',q,function(v){q=v;drawList()}));
-  if(isAdmin())sb.appendChild(el('button',{class:'ibtn'+(editMode?' on':''),text:editMode?'Editing: on':'Edit list','aria-pressed':editMode,on:{click:function(){editMode=!editMode;render()}}}));
-  wrap.appendChild(sb);
+  var wrap=el('div',{class:'lwrap'});
   if(isAdmin()&&editMode){
     var nn=el('input',{placeholder:'New '+one+' name','aria-label':'New '+one+' name'});
-    wrap.appendChild(el('div',{class:'box pad',style:'margin-bottom:20px'},[el('h4',{text:'Add a '+one,style:'margin:0 0 10px;font-size:13px;color:var(--mute)'}),nn,
+    wrap.appendChild(el('div',{class:'box pad',style:'margin-bottom:18px'},[el('h4',{text:'Add a '+one,style:'margin:0 0 10px;font-size:13px;color:var(--mute)'}),nn,
       el('div',{class:'actions'},[el('button',{class:'btn main',text:'Add '+one,on:{click:function(){var n=nn.value.trim();if(!n)return;levels.push([n,[],null]);logChange('add',listTag()+n+' was added at #'+levels.length);save()}}})]),
-      el('p',{class:'hint',text:'To change the place of a '+one+', drag it by the ⠿ handle, or type the new place number and press Enter.'})]));
+      el('p',{class:'hint',text:'To change the place of a '+one+', drag it by the ⠿ handle, or select it and type the new place number.'})]));
   }
-  wrap.appendChild(listBox);f.appendChild(wrap);
+  var grid=el('div',{class:'lgrid'});
+  var lp=el('aside',{class:'box lp'});
+  var head=el('div',{class:'lhead'});
+  head.appendChild(searchField('Search '+many+' or victors...',q,function(v){q=v;drawList()}));
+  if(isAdmin())head.appendChild(el('button',{class:'ibtn'+(editMode?' on':''),text:editMode?'Editing: on':'Edit list','aria-pressed':editMode,on:{click:function(){editMode=!editMode;render()}}}));
+  var count=el('p',{class:'lcount'});
+  var listBox=el('div',{class:'lrows'});
+  lp.appendChild(head);lp.appendChild(count);lp.appendChild(listBox);
+  var detail=el('section',{class:'box pad ldet'});
+  var vics=el('aside',{class:'box pad lvic'});
+  grid.appendChild(lp);grid.appendChild(detail);grid.appendChild(vics);
+  wrap.appendChild(grid);f.appendChild(wrap);
+
+  function choose(i){
+    selIdx=i;playUrl='';drawList();drawDetail();
+    if(window.innerWidth<=720)detail.scrollIntoView({behavior:'smooth',block:'start'});
+  }
   function drawList(){
     listBox.textContent='';
     var s=q.trim().toLowerCase(),shown=0;
@@ -610,51 +689,85 @@ function viewList(){
         if(hay.indexOf(s)<0)return;
       }
       shown++;
-      var names=l[1].map(function(v){return v[0]});
-      var by=names.length?[document.createTextNode('beaten by '),el('b',{text:names.slice(0,3).join(', ')+(names.length>3?' +'+(names.length-3):'')})]:[document.createTextNode('no victors yet')];
-      var th=thumbOf(l),thumb=el('div',{class:'thumb'});
-      if(th){
-        var img=el('img',{src:th,alt:'',loading:'lazy',referrerpolicy:'no-referrer'});
-        img.addEventListener('error',function(){thumb.textContent='';thumb.className='thumb ph';thumb.textContent='#'+(i+1)});
-        thumb.appendChild(img);
-      }else{thumb.className='thumb ph';thumb.textContent='#'+(i+1)}
-      var kids=[thumb,el('div',{class:'info'},[
-        el('h3',{class:'ttl'},[el('span',{class:'rk'+(i<3?' r'+(i+1):''),text:'#'+(i+1)}),document.createTextNode(' – '+l[0])]),
-        el('p',{class:'by'},by),
-        el('div',{class:'pts'},[document.createTextNode(p2(ptsAt(i))+' points')])])];
-      var card=el('button',{class:'lcard',type:'button'},kids);
-      card.addEventListener('click',function(){openModal(i,card)});
-      var item=el('div',{class:'item'},[card]);
+      var row=el('button',{class:'lrow',type:'button','aria-current':i===selIdx},[
+        el('span',{class:'rk'+(i<3?' r'+(i+1):''),text:'#'+(i+1)}),el('span',{class:'nm2',text:l[0]})]);
+      row.addEventListener('click',function(){choose(i)});
+      var item=el('div',{class:'litem'},[]);
       if(isAdmin()&&editMode){
         var handle=el('span',{class:'handle',draggable:'true',title:'Drag to change the place','aria-hidden':'true',text:'⠿'});
         handle.addEventListener('dragstart',function(e){dragFrom=i;try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.setDragImage(item,24,24)}catch(x){}});
-        handle.addEventListener('dragend',function(){dragFrom=-1;Array.prototype.forEach.call(document.querySelectorAll('.item.over'),function(n){n.classList.remove('over')})});
+        handle.addEventListener('dragend',function(){dragFrom=-1;Array.prototype.forEach.call(document.querySelectorAll('.litem.over'),function(n){n.classList.remove('over')})});
         item.addEventListener('dragover',function(e){if(dragFrom<0)return;e.preventDefault();item.classList.add('over')});
         item.addEventListener('dragleave',function(e){if(!item.contains(e.relatedTarget))item.classList.remove('over')});
-        item.addEventListener('drop',function(e){e.preventDefault();item.classList.remove('over');var from=dragFrom;dragFrom=-1;if(from>=0&&from!==i)moveTo(from,i)});
+        item.addEventListener('drop',function(e){e.preventDefault();item.classList.remove('over');var from=dragFrom;dragFrom=-1;if(from>=0&&from!==i){if(selIdx===from)selIdx=i;moveTo(from,i)}});
+        item.appendChild(handle);
+      }
+      item.appendChild(row);
+      if(isAdmin()&&editMode&&i===selIdx){
         var place=el('input',{type:'number',class:'place',min:'1',max:String(levels.length),value:String(i+1),'aria-label':'Place of '+l[0],title:'Place'});
-        place.addEventListener('change',function(){var to=parseInt(place.value,10);if(isNaN(to)){place.value=String(i+1);return}moveTo(i,to-1)});
+        place.addEventListener('change',function(){var to=parseInt(place.value,10);if(isNaN(to)){place.value=String(i+1);return}selIdx=Math.max(0,Math.min(levels.length-1,to-1));moveTo(i,to-1)});
         var n=el('input',{class:'nm',value:l[0],'aria-label':'Level name'});
-        item.appendChild(el('div',{class:'etools'},[handle,place,n,
+        item.appendChild(el('div',{class:'letools'},[place,n,
           el('button',{class:'sbtn',text:'Save name',on:{click:function(){var t=n.value.trim();if(!t)return;var old=l[0];levels[i][0]=t;if(old!==t)logChange('rename',listTag()+old+' was renamed to '+t);var files=[[listFile,levelsText()]];if(listFile==='levels.json'&&renameInPacks(old,t))files.push(['packs.json',packsText()]);saveFiles(files)}}}),
           el('button',{class:'sbtn del',text:'Delete',on:{click:function(){if(confirm('Delete "'+l[0]+'"?')){levels.splice(i,1);logChange('remove',listTag()+l[0]+' was removed (was #'+(i+1)+')');save()}}}})]));
       }
       listBox.appendChild(item);
     });
+    count.textContent=levels.length+' '+many;
     if(!shown)listBox.appendChild(el('p',{class:'empty',text:levels.length?'No '+many+' match your search.':'No '+many+' yet.'}));
   }
-  drawList();
+  function drawDetail(){
+    detail.textContent='';vics.textContent='';
+    var l=levels[selIdx];
+    if(!l){detail.appendChild(el('p',{class:'empty',text:'No '+many+' yet.'}));return}
+    var i=selIdx;
+    detail.appendChild(el('h2',{},[el('span',{class:'rk',text:'#'+(i+1)}),document.createTextNode(l[0])]));
+    /* video / thumbnail */
+    var yid=ytId(playUrl);
+    if(playUrl&&yid){
+      detail.appendChild(el('div',{class:'lplay'},[el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+yid+'?rel=0',title:'Completion video',allow:'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen',allowfullscreen:'true',referrerpolicy:'strict-origin-when-cross-origin'})]));
+    }else if(playUrl&&okVid(playUrl)){
+      detail.appendChild(el('div',{class:'lplay'},[el('video',{src:playUrl,controls:'true',preload:'metadata'})]));
+    }else{
+      var th=thumbOf(l),tn;
+      if(th){
+        tn=el('img',{class:'lthumb',src:th,alt:'',referrerpolicy:'no-referrer'});
+        tn.addEventListener('error',function(){var ph=el('div',{class:'lthumb ph',text:'#'+(i+1)});tn.replaceWith(ph)});
+      }else tn=el('div',{class:'lthumb ph',text:'#'+(i+1)});
+      detail.appendChild(tn);
+    }
+    /* stat tiles */
+    var idTile;
+    if(l[3]){var cbn=el('button',{class:'sbtn',type:'button',text:'Copy','aria-label':'Copy level ID'});cbn.addEventListener('click',function(){copyText(l[3],cbn)});
+      idTile=el('div',{class:'stat'},[el('small',{text:'Level ID'}),el('b',{text:l[3],style:'user-select:all'}),cbn]);}
+    else idTile=el('div',{class:'stat'},[el('small',{text:'Level ID'}),el('b',{text:'—',style:'color:var(--mute)'})]);
+    detail.appendChild(el('div',{class:'lstats'},[idTile,
+      el('div',{class:'stat spts'},[el('small',{text:'Points'}),el('b',{text:p2(ptsAt(i))})]),
+      el('div',{class:'stat'},[el('small',{text:'Victors'}),el('b',{text:String(l[1].length)})])]));
+    if(isAdmin()){var eb=el('button',{class:'btn',type:'button',text:'Edit victors and details',style:'margin-top:16px'});eb.addEventListener('click',function(){openModal(i,eb)});detail.appendChild(eb)}
+    /* victors */
+    vics.appendChild(el('h3',{text:'Victors ('+l[1].length+')'}));
+    if(!l[1].length)vics.appendChild(el('p',{class:'hint',text:'No victors yet.'}));
+    l[1].forEach(function(x){
+      var btns=[];
+      var playable=ytId(x[1])||okVid(x[1]);
+      if(playable){var pb=el('button',{class:'sbtn',type:'button',title:'Play here','aria-label':'Play '+x[0]+"'s video",text:'▶'});pb.addEventListener('click',function(){playUrl=x[1];drawDetail();if(window.innerWidth<=1000)detail.scrollIntoView({behavior:'smooth',block:'start'})});btns.push(pb)}
+      if(okLink(x[1])||okVid(x[1]))btns.push(el('a',{class:'sbtn',href:x[1],target:'_blank',rel:'noopener noreferrer',title:'Open in a new tab','aria-label':'Open '+x[0]+"'s video in a new tab",text:'↗'}));
+      vics.appendChild(el('div',{class:'vr'},[el('span',{class:'vn'},[document.createTextNode(x[0])].concat(x[2]?[el('span',{class:'mob',text:'📱'})]:[])),el('span',{class:'vb'},btns)]));
+    });
+  }
+  drawList();drawDetail();
   return f;
 }
 function viewPlayers(){
   var players=computePlayers(lbMode==='demons');
   var f=document.createDocumentFragment();
-  if(!players.length){f.appendChild(el('h2',{class:'t',text:'Leaderboard'}));f.appendChild(el('div',{class:'seg',style:CHALLENGES_ON?'':'display:none'},[['demons','Demons'],['challenges','Challenges']].map(function(m){return el('button',{type:'button',text:m[1],'aria-pressed':lbMode===m[0],on:{click:function(){lbMode=m[0];selPlayer='';render()}}})})));f.appendChild(el('p',{class:'empty',text:'No players yet.'}));return f}
+  if(!players.length){f.appendChild(el('h2',{class:'t',text:lbTitle()}));f.appendChild(el('div',{class:'seg',style:'display:none'},[['demons','Demons'],['challenges','Challenges']].map(function(m){return el('button',{type:'button',text:m[1],'aria-pressed':lbMode===m[0],on:{click:function(){lbMode=m[0];selPlayer='';render()}}})})));f.appendChild(el('p',{class:'empty',text:'No players yet.'}));return f}
   if(!selPlayer||!players.some(function(p){return p.key===selPlayer}))selPlayer=players[0].key;
-  var seg=el('div',{class:'seg',style:CHALLENGES_ON?'':'display:none'},[['demons','Demons'],['challenges','Challenges']].map(function(m){
+  var seg=el('div',{class:'seg',style:'display:none'},[['demons','Demons'],['challenges','Challenges']].map(function(m){
     return el('button',{type:'button',text:m[1],'aria-pressed':lbMode===m[0],on:{click:function(){lbMode=m[0];selPlayer='';pq='';render()}}});
   }));
-  var left=el('div',{class:'box'},[el('h2',{class:'t',text:'Leaderboard'}),seg]);
+  var left=el('div',{class:'box'},[el('h2',{class:'t',text:lbTitle()}),seg]);
   var filt=el('div',{class:'lbfilter'});
   var plist=el('div',{class:'plist'});
   var right=el('div',{class:'box'});
@@ -875,13 +988,13 @@ function viewSettings(){
     row('Text size','',seg([['small','Small'],['normal','Normal'],['large','Large']],'size'))
   ]));
   out.push(section('Levels',[
-    row('Layout','How the level list is shown',seg([['cards','Cards'],['compact','Compact'],['grid','Grid']],'layout')),
-    toggle('thumbs','Thumbnails','Show the picture on each level'),
-    toggle('victors','Victors','Show who beat each level'),
-    toggle('points','Points','Show the points each level gives'),
+    row('List size','How tall the rows in the level list are',seg([['cards','Comfortable'],['compact','Compact']],'layout')),
+    toggle('thumbs','Thumbnails','Show the picture on the level page'),
+    toggle('victors','Victors panel','Show the list of who beat each level'),
+    toggle('points','Points','Show the points a level gives'),
     toggle('medals','Top 3 colours','Gold, silver and bronze for the first three places'),
     toggle('mobile','Mobile badges','Show 📱 next to mobile players and completions'),
-    toggle('sticky','Sticky search','Keep the search bar on screen while scrolling')
+    toggle('sticky','Sticky list','Keep the level list on screen while scrolling')
   ]));
   out.push(el('div',{class:'sec'},[el('div',{class:'scard'},[
     el('div',{class:'srow'},[el('div',{class:'stx'},[el('b',{text:'Reset view settings'}),el('small',{text:'Saved on this device only. Nobody else sees your settings.'})]),
@@ -891,18 +1004,32 @@ function viewSettings(){
     out.push(section('Admin',[row('Admin mode is on','You can edit lists, victors, packs and guidelines',
       el('button',{class:'btn',type:'button',text:'Log out',on:{click:function(){localStorage.removeItem('gh_token');token='';editMode=false;editPacks=false;editGuides=false;notice='Logged out of admin mode.';render()}}}))]));
     var okWh=function(u){return !u||/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(u)};
-    var w1=el('input',{class:'wh',value:DISCORD_URL,placeholder:'https://discord.com/api/webhooks/...','aria-label':'Discord webhook for records'});
-    var w2=el('input',{class:'wh',value:DISCORD_SUGGEST,placeholder:'Empty = same channel as records','aria-label':'Discord webhook for suggestions'});
+    var w2=el('input',{class:'wh',value:DISCORD_SUGGEST,placeholder:'https://discord.com/api/webhooks/...','aria-label':'Discord webhook for suggestions'});
     var we=el('p',{class:'hint',role:'alert',style:'margin:0'});
-    out.push(section('Discord',[
-      row('Record submissions','Webhook for the Submit tab',w1),
-      row('Suggestions','Webhook for the Suggestions tab',w2),
-      el('div',{class:'srow'},[el('div',{class:'stx'},[el('small',{text:'Anyone who views the site source can see these links, so use private channels.'}),we]),
+    var cfgText=function(){return JSON.stringify({submit:DISCORD_URL,suggest:DISCORD_SUGGEST,pending:PENDING_URL},null,1)};
+    var pu=el('input',{class:'wh',value:PENDING_URL,placeholder:'https://script.google.com/macros/s/.../exec','aria-label':'Pending submissions web app link'});
+    var pk=el('input',{class:'wh',type:'password',value:pendKey,placeholder:'Secret key (saved in this browser only)',autocomplete:'off','aria-label':'Secret key'});
+    var pe=el('p',{class:'hint',role:'alert',style:'margin:0'});
+    out.push(section('Pending submissions',[
+      row('Web app link','From your Apps Script deployment (see pending-script.gs)',pu),
+      row('Secret key','The SECRET from the script. Only stored in this browser',pk),
+      el('div',{class:'srow'},[el('div',{class:'stx'},[el('small',{text:'The submit form sends records here, and they show up in the Review tab.'}),pe]),
         el('button',{class:'btn main',type:'button',text:'Save',on:{click:function(){
-          var a1=w1.value.trim(),a2=w2.value.trim();
-          if(!okWh(a1)||!okWh(a2)){we.textContent='That is not a Discord webhook link.';return}
-          DISCORD_URL=a1;DISCORD_SUGGEST=a2;
-          saveFiles([['config.json',JSON.stringify({submit:a1,suggest:a2},null,1)]]);
+          var a1=pu.value.trim(),k=pk.value.trim();
+          if(a1&&!okPending(a1)){pe.textContent='That is not a Google Apps Script web app link (it should end with /exec).';return}
+          pendKey=k;try{localStorage.setItem('pend_key',k)}catch(e){}
+          PENDING_URL=a1;remoteState='idle';
+          saveFiles([['config.json',cfgText()]]);
+        }}})])
+    ]));
+    out.push(section('Discord',[
+      row('Suggestions','Webhook for the Suggestions tab',w2),
+      el('div',{class:'srow'},[el('div',{class:'stx'},[el('small',{text:'Anyone who views the site source can see this link, so use a private channel.'}),we]),
+        el('button',{class:'btn main',type:'button',text:'Save',on:{click:function(){
+          var a2=w2.value.trim();
+          if(!okWh(a2)){we.textContent='That is not a Discord webhook link.';return}
+          DISCORD_SUGGEST=a2;
+          saveFiles([['config.json',cfgText()]]);
         }}})])
     ]));
   }else{
@@ -913,16 +1040,35 @@ function viewSettings(){
   }
   return el('div',{class:'narrow'},[el('h2',{class:'t',style:'text-align:left;font-size:28px;margin-bottom:20px',text:'Settings'})].concat(out));
 }
+function saveChangelog(){return pendingLog.length?saveFiles([]):saveFiles([['changelog.json',JSON.stringify(changelog,null,1)]])}
 function viewChangelog(){
   var f=el('div',{class:'narrow'},[el('h2',{class:'t',style:'text-align:left;font-size:28px;margin-bottom:4px',text:'Changelog'}),
     el('p',{class:'lead',style:'margin-top:0',text:'Recent changes to the list: new records, levels added, removed or moved.'})]);
+  if(isAdmin()){
+    var ni=el('input',{placeholder:'Write a note for the changelog...',maxlength:'300','aria-label':'New changelog note'});
+    f.appendChild(el('div',{class:'box pad',style:'margin-bottom:10px'},[el('div',{class:'srow',style:'padding:0;border:0'},[ni,
+      el('button',{class:'btn main',type:'button',text:'Add note',on:{click:function(){var t=ni.value.trim();if(!t)return;changelog.unshift({t:new Date().toISOString(),k:'note',x:t});saveChangelog()}}})]),
+      el('p',{class:'hint',style:'margin:8px 0 0',text:'You can also edit or delete any entry below. Changes are saved to GitHub.'})]));
+  }
   if(!changelog.length){f.appendChild(el('p',{class:'empty',text:'No changes recorded yet.'}));return f}
-  var ICON={record:'🏆',move:'↕',add:'➕',remove:'➖',rename:'✏️'},last='';
-  changelog.slice(0,clShown).forEach(function(e){
+  var ICON={record:'🏆',move:'↕',add:'➕',remove:'➖',rename:'✏️',note:'📝'},last='';
+  changelog.slice(0,clShown).forEach(function(e,i){
     var d=new Date(e.t),ds=isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
     if(ds!==last){f.appendChild(el('div',{class:'cl-day',text:ds}));last=ds}
-    f.appendChild(el('div',{class:'cl-item'},[el('span',{class:'cl-ico','aria-hidden':'true',text:ICON[e.k]||'•'}),el('span',{class:'cl-tx',text:e.x}),
-      el('span',{class:'cl-tm',text:isNaN(d)?'':d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})]));
+    var mid;
+    if(isAdmin()&&clEdit===i){
+      var ei=el('input',{value:e.x,maxlength:'300','aria-label':'Edit changelog entry'});
+      ei.addEventListener('keydown',function(ev){if(ev.key==='Enter')ok.click();if(ev.key==='Escape'){clEdit=-1;render()}});
+      var ok=el('button',{class:'sbtn',type:'button',text:'Save',on:{click:function(){var t=ei.value.trim();if(!t)return;changelog[i].x=t;clEdit=-1;saveChangelog()}}});
+      mid=el('span',{class:'cl-tx',style:'display:flex;gap:8px;flex-wrap:wrap'},[ei,ok,el('button',{class:'sbtn',type:'button',text:'Cancel',on:{click:function(){clEdit=-1;render()}}})]);
+    }else mid=el('span',{class:'cl-tx',text:e.x});
+    var kids=[el('span',{class:'cl-ico','aria-hidden':'true',text:ICON[e.k]||'•'}),mid,
+      el('span',{class:'cl-tm',text:isNaN(d)?'':d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})];
+    if(isAdmin()&&clEdit!==i){
+      kids.push(el('button',{class:'sbtn',type:'button',text:'Edit','aria-label':'Edit entry',on:{click:function(){clEdit=i;render()}}}));
+      kids.push(el('button',{class:'sbtn del',type:'button',text:'Delete','aria-label':'Delete entry',on:{click:function(){if(confirm('Delete this entry?')){changelog.splice(i,1);clEdit=-1;saveChangelog()}}}}));
+    }
+    f.appendChild(el('div',{class:'cl-item'},kids));
   });
   if(changelog.length>clShown)f.appendChild(el('div',{class:'actions',style:'margin-top:14px'},[el('button',{class:'btn',type:'button',text:'Show more',on:{click:function(){clShown+=40;render()}}})]));
   return f;
@@ -936,57 +1082,80 @@ function parseRec(line){
 }
 function listFor(q){return (q.list==='Challenge list'&&CHALLENGES_ON)?lists.c:lists.d}
 function findLv(q){var a=listFor(q),k=lkey(q.level);for(var i=0;i<a.length;i++)if(lkey(a[i][0])===k)return i;return -1}
-function approveItem(q){
+function removeQ(q){
+  if(q.remote){var i=remote.indexOf(q);if(i>=0)remote.splice(i,1)}
+  else{var j=queue.indexOf(q);if(j>=0)queue.splice(j,1);saveQueue()}
+}
+async function approveItem(q){
   if(busy)return;
-  var arr=listFor(q),i=findLv(q);if(i<0)return;
-  var vi=arr[i][1];
-  if(!vi.some(function(v){return vkey(v[0])===vkey(q.player)})){
-    var vv=[q.player,q.url];if(q.mobile)vv.push(true);vi.push(vv);
-    if(!arr[i][3]&&/^\d{1,12}$/.test(q.id)){arr[i].length=Math.max(arr[i].length,3);arr[i][3]=q.id}
-    logChange('record',(arr===lists.c?'[Challenge] ':'')+q.player+' beat '+arr[i][0]+(q.mobile?' (on mobile)':''));
+  var arr=listFor(q),i=findLv(q),tag=arr===lists.c?'[Challenge] ':'',mobTxt=q.mobile?' (on mobile)':'';
+  if(i<0){
+    var n=arr.length,pos=parseInt(q.pos,10);if(!(pos>=1&&pos<=n+1))pos=n+1;
+    var nl=[q.level.trim(),[[q.player,q.url].concat(q.mobile?[true]:[])],null];
+    if(/^\d{1,12}$/.test(q.id))nl.push(q.id);
+    arr.splice(pos-1,0,nl);
+    logChange('add',tag+nl[0]+' was added at #'+pos);
+    logChange('record',tag+q.player+' beat '+nl[0]+mobTxt);
+  }else{
+    var vi=arr[i][1];
+    if(!vi.some(function(v){return vkey(v[0])===vkey(q.player)})){
+      var vv=[q.player,q.url];if(q.mobile)vv.push(true);vi.push(vv);
+      if(!arr[i][3]&&/^\d{1,12}$/.test(q.id)){arr[i].length=Math.max(arr[i].length,3);arr[i][3]=q.id}
+      logChange('record',tag+q.player+' beat '+arr[i][0]+mobTxt);
+    }
   }
-  queue.splice(queue.indexOf(q),1);saveQueue();
-  saveFiles([[arr===lists.c?'challenges.json':'levels.json',listText(arr)]]);
+  removeQ(q);
+  await saveFiles([[arr===lists.c?'challenges.json':'levels.json',listText(arr)]]);
+  if(q.remote&&notice.indexOf('Saved')===0){try{await pendPost({action:'delete',key:pendKey,id:q.rid})}catch(e){}}
 }
 function viewReview(){
   if(!isAdmin())return el('div',{class:'narrow'},[el('div',{class:'box pad'},[el('h2',{class:'t',style:'text-align:left;font-size:28px',text:'Review'}),el('p',{class:'lead',text:'This page is for admins. Log in from Settings.'})])]);
+  if(remoteState==='idle')loadPending();
   var f=el('div',{class:'narrow'},[el('h2',{class:'t',style:'text-align:left;font-size:28px;margin-bottom:4px',text:'Review'}),
-    el('p',{class:'lead',style:'margin-top:0',text:'Approve submitted records and they are added to the level and the changelog for you.'})]);
+    el('p',{class:'lead',style:'margin-top:0',text:'Submitted records wait here. Approve one and it is added to the list and the changelog for you.'})]);
+  /* connection status */
+  var conn;
+  if(!PENDING_URL){
+    conn=el('div',{class:'srow'},[el('div',{class:'stx'},[el('b',{text:'Pending submissions are not connected'}),el('small',{text:'Add the web app link in Settings > Pending submissions.'})])]);
+  }else if(!pendKey){
+    var ki=el('input',{type:'password',placeholder:'Secret key','aria-label':'Secret key',autocomplete:'off'});
+    conn=el('div',{class:'srow'},[el('div',{class:'stx'},[el('b',{text:'Enter your secret key'}),el('small',{text:'The SECRET from your Apps Script. Saved only in this browser.'})]),ki,
+      el('button',{class:'btn main',type:'button',text:'Save key',on:{click:function(){var v=ki.value.trim();if(!v)return;pendKey=v;try{localStorage.setItem('pend_key',v)}catch(e){}remoteState='idle';render()}}})]);
+  }else{
+    var st=remoteState==='loading'?'Loading...':remoteState==='error'?remoteErr:(remote.length+' waiting from the submit form');
+    conn=el('div',{class:'srow'},[el('div',{class:'stx'},[el('b',{text:'Submit form'}),el('small',{class:remoteState==='error'?'qbad':'',text:st})]),
+      el('button',{class:'btn',type:'button',text:'Refresh',on:{click:function(){remoteState='idle';loadPending();render()}}})]);
+  }
+  f.appendChild(el('div',{class:'sec'},[el('h4',{text:'Connection'}),el('div',{class:'scard'},[conn])]));
   var msg=el('p',{class:'hint',role:'alert'});
-  var ta=el('textarea',{rows:'3',placeholder:'Paste the line(s) from Discord, one per line\nREC|Player|Level|123456|https://youtu.be/...|Demon list','aria-label':'Pasted submissions'});
-  var dl=el('datalist',{id:'rvl'});listFor({list:'Demon list'}).forEach(function(l){dl.appendChild(el('option',{value:l[0]}))});
-  var mp=el('input',{placeholder:'Player'}),ml=el('input',{list:'rvl',placeholder:'Level'}),mu=el('input',{type:'url',placeholder:'Video link'});
-  function addItem(q){if(!okLink(q.url)&&q.url)q.badLink=true;queue.push(q)}
-  f.appendChild(el('div',{class:'sec'},[el('h4',{text:'Add to queue'}),el('div',{class:'scard'},[
-    el('div',{class:'srow col'},[el('div',{class:'stx'},[el('b',{text:'Paste from Discord'}),el('small',{text:'Copy the line in the code block under a submission.'})]),ta,
-      el('div',{class:'actions'},[el('button',{class:'btn main',type:'button',text:'Add to queue',on:{click:function(){
-        var n=0;ta.value.split('\n').forEach(function(ln){var q=parseRec(ln);if(q){addItem(q);n++}});
-        if(!n){msg.textContent='No valid lines found. Expected REC|player|level|id|link|list.';return}
-        saveQueue();ta.value='';render();}}})])]),
-    el('div',{class:'srow col'},[el('div',{class:'stx'},[el('b',{text:'Or add one by hand'})]),mp,ml,mu,
-      el('div',{class:'actions'},[el('button',{class:'btn',type:'button',text:'Add',on:{click:function(){
-        var a=mp.value.trim(),b=ml.value.trim(),c=mu.value.trim();
-        if(!a||!b||!okLink(c)){msg.textContent='Enter the player, the level and a video link starting with https://';return}
-        addItem({player:a,level:b,id:'',url:c,list:'Demon list',mobile:false});saveQueue();render();}}})]),dl]),
-    el('div',{class:'srow'},[msg])])]));
-  var items=[];
-  queue.forEach(function(q){
+  /* queue */
+  var all=remote.slice(),items=[];
+  all.forEach(function(q){
     var i=findLv(q),arr=listFor(q),dup=i>=0&&arr[i][1].some(function(v){return vkey(v[0])===vkey(q.player)});
-    var info;
-    if(i<0)info=el('small',{class:'qbad',text:'Level not found on the list. Check the spelling.'});
+    var info,posIn=null;
+    if(i<0){
+      info=el('small',{text:'New level, not on the list yet. Choose where to place it:'});
+      posIn=el('input',{type:'number',min:'1',max:String(arr.length+1),value:String(q.pos||arr.length+1),style:'width:80px','aria-label':'Place at number'});
+      posIn.addEventListener('input',function(){q.pos=posIn.value});
+    }
     else if(dup)info=el('small',{class:'qbad',text:'Already a victor of '+arr[i][0]+' (#'+(i+1)+').'});
     else info=el('small',{text:arr[i][0]+' is #'+(i+1)+(q.id?' · ID '+q.id:'')});
     var left=el('div',{class:'stx'},[el('b',{text:q.player+' → '+q.level}),info,
-      (okLink(q.url)?el('a',{class:'qlink',href:q.url,target:'_blank',rel:'noopener noreferrer',text:'Watch video ↗'}):el('small',{class:'qbad',text:'Video link is missing or not https.'}))]);
-    var cb=el('input',{type:'checkbox'});cb.checked=!!q.mobile;cb.addEventListener('change',function(){q.mobile=cb.checked;saveQueue()});
-    var ok=el('button',{class:'btn main',type:'button',text:'Approve',on:{click:function(){approveItem(q)}}});
-    if(i<0||dup||!okLink(q.url))ok.disabled=true;
-    var rej=el('button',{class:'btn del',type:'button',text:dup?'Dismiss':'Reject',on:{click:function(){queue.splice(queue.indexOf(q),1);saveQueue();render()}}});
-    items.push(el('div',{class:'srow'},[left,el('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end'},[el('label',{class:'mobtog'},[cb,document.createTextNode('📱 Mobile')]),ok,rej])]));
+      (q.id&&i<0?el('small',{text:'Level ID '+q.id}):null),
+      (okLink(q.url)?el('a',{class:'qlink',href:q.url,target:'_blank',rel:'noopener noreferrer',text:'Watch video ↗'}):el('small',{class:'qbad',text:'Video link is missing or not https.'}))].filter(Boolean));
+    var cb=el('input',{type:'checkbox'});cb.checked=!!q.mobile;cb.addEventListener('change',function(){q.mobile=cb.checked;if(!q.remote)saveQueue()});
+    var ok=el('button',{class:'btn main',type:'button',text:i<0?'Add level':'Approve',on:{click:function(){approveItem(q)}}});
+    if(dup||!okLink(q.url))ok.disabled=true;
+    var rej=el('button',{class:'btn del',type:'button',text:dup?'Dismiss':'Reject',on:{click:async function(){
+      if(q.remote){try{var d=await pendPost({action:'delete',key:pendKey,id:q.rid});if(!d||!d.ok)throw 0}catch(e){msg.textContent='Could not remove it from pending. Try again.';return}}
+      removeQ(q);render()}}});
+    var ctrl=[el('label',{class:'mobtog'},[cb,document.createTextNode('📱 Mobile')])];
+    if(posIn)ctrl.push(el('label',{class:'mobtog'},[document.createTextNode('Place at #'),posIn]));
+    ctrl.push(ok,rej);
+    items.push(el('div',{class:'srow'},[left,el('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end'},ctrl)]));
   });
-  f.appendChild(el('div',{class:'sec'},[el('h4',{text:'Queue ('+queue.length+')'}),
-    el('div',{class:'scard'},items.length?items:[el('div',{class:'srow'},[el('div',{class:'stx'},[el('small',{text:'Nothing waiting for review.'})])])])]));
-  f.appendChild(el('p',{class:'hint',text:'The queue is saved in this browser only. Approving saves to GitHub.'}));
+  f.appendChild(el('div',{class:'sec'},[el('h4',{text:'Pending ('+all.length+')'}),
+    el('div',{class:'scard'},items.length?items:[el('div',{class:'srow'},[el('div',{class:'stx'},[el('small',{text:'Nothing waiting for review.'})])])]),msg]));
   return f;
 }
 function viewSuggest(){
@@ -1056,37 +1225,26 @@ function viewSubmit(){
   function fillId(){var k=lkey(s.value);var arr=lists.d.concat(lists.c);for(var i=0;i<arr.length;i++){if(lkey(arr[i][0])===k&&arr[i][3]){idf.value=arr[i][3];return}}}
   s.addEventListener('change',fillId);s.addEventListener('input',fillId);
   var u=el('input',{type:'url',placeholder:'https://youtube.com/...'});
-  var m=el('p',{class:'hint',role:'status',style:'margin-top:14px',text:(FORM_URL||DISCORD_URL)?'':'Submissions are not set up yet by the admin.'});
+  var mob=el('input',{type:'checkbox'});
+  var m=el('p',{class:'hint',role:'status',style:'margin-top:14px',text:PENDING_URL?'':'Submissions are not set up yet by the admin.'});
   var b=el('button',{class:'btn main',text:'Submit record',on:{click:async function(){
     var pv=p.value.trim(),lv=s.value.trim(),uv=u.value.trim(),iv=idf.value.trim();
     if(!pv||!lv||!okLink(uv)){m.textContent='Fill in your nickname, the level, the level ID and a video link (starting with https://).';return}
     if(!/^\d{1,12}$/.test(iv)){m.textContent='The level ID is required and must be numbers only.';return}
-    if(!(FORM_URL||DISCORD_URL)){m.textContent='Submissions are not set up yet by the admin.';return}
+    if(!PENDING_URL){m.textContent='Submissions are not set up yet by the admin.';return}
     b.disabled=true;
     try{
-      var r;
-      if(DISCORD_URL){
-        var cut=function(t,n){t=String(t);return t.length>n?t.slice(0,n-1)+'…':t};
-        r=await fetch(DISCORD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-          username:'Record submissions',allowed_mentions:{parse:[]},
-          content:'New record submitted: '+uv+'\nCopy this line into Review:\n```\n'+['REC',pv,lv,iv,uv,which.value].map(function(x){return String(x).replace(/[|`\r\n]+/g,' ').trim()}).join('|')+'\n```',
-          embeds:[{title:'New record submission',color:0x6ea0ff,timestamp:new Date().toISOString(),fields:[
-            {name:'Player',value:cut(pv,1000),inline:true},
-            {name:'List',value:which.value,inline:true},
-            {name:'Level',value:cut(lv,1000),inline:true},
-            {name:'Level ID',value:iv,inline:true},
-            {name:'Video',value:cut(uv,1000),inline:false}]}]})});
-      }else{
-        r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({player:pv,list:which.value,level:lv,level_id:iv,video:uv})});
-      }
-      if(!r.ok)throw new Error('Error '+r.status);
-      m.textContent='Submitted! Your record will be reviewed.';p.value='';s.value='';u.value='';idf.value='';
+      var d=await pendPost({action:'submit',player:pv,list:which.value,level:lv,levelId:iv,video:uv,mobile:mob.checked});
+      if(!d||!d.ok)throw new Error((d&&d.error)||'Could not send');
+      m.textContent='Submitted! Your record is now pending review.';p.value='';s.value='';u.value='';idf.value='';mob.checked=false;
     }catch(e){m.textContent='Submit failed: '+(e.message||e)}
     b.disabled=false;
   }}});
   return el('div',{class:'narrow'},[el('div',{class:'box pad'},[el('h2',{class:'t',style:'text-align:left;font-size:28px',text:'Submit a record'}),
-    el('p',{class:'lead',text:'Send us your completion and we will review it.'}),
-    el('label',{text:'Player'}),p,el('label',{text:'List',style:CHALLENGES_ON?'':'display:none'}),(function(){if(!CHALLENGES_ON)which.style.display='none';return which})(),el('label',{text:CHALLENGES_ON?'Level or challenge':'Level'}),s,dl,el('label',{text:'Level ID'}),idf,el('label',{text:'Video of your completion (YouTube, TikTok or Medal)'}),u,el('div',{class:'actions',style:'margin-top:20px'},[b]),m])]);
+    el('p',{class:'lead',text:'Send us your completion and we will review it. The level does not have to be on the list yet.'}),
+    el('label',{text:'Player'}),p,el('label',{text:'List',style:CHALLENGES_ON?'':'display:none'}),(function(){if(!CHALLENGES_ON)which.style.display='none';return which})(),el('label',{text:CHALLENGES_ON?'Level or challenge':'Level'}),s,dl,el('label',{text:'Level ID'}),idf,el('label',{text:'Video of your completion (YouTube, TikTok or Medal)'}),u,
+    el('label',{class:'opt'},[mob,document.createTextNode('📱 I completed this on mobile')]),
+    el('div',{class:'actions',style:'margin-top:20px'},[b]),m])]);
 }
 function render(){
   if(!CHALLENGES_ON){if(tab==='challenges')tab='list';lbMode='demons'}
@@ -1108,7 +1266,7 @@ fetch('players.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.j
 fetch('guidelines.txt?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.trim()&&!/^\s*<!doctype html/i.test(t)){guides=t;render()}}).catch(function(){});
 fetch('levels.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){lists.d=normalize(d);render()}).catch(function(){notice='Could not load the list (levels.json).';render()});
 fetch('changelog.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(Array.isArray(d)){changelog=d.filter(function(e){return e&&typeof e.x==='string'&&typeof e.t==='string'});render()}}).catch(function(){});
-fetch('config.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&typeof d.submit==='string'&&d.submit)DISCORD_URL=d.submit;if(d&&typeof d.suggest==='string')DISCORD_SUGGEST=d.suggest;render()}).catch(function(){});
+fetch('config.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&typeof d.submit==='string'&&d.submit)DISCORD_URL=d.submit;if(d&&typeof d.suggest==='string')DISCORD_SUGGEST=d.suggest;if(d&&okPending(d.pending))PENDING_URL=d.pending;if(isAdmin())loadPending();render()}).catch(function(){});
 if(CHALLENGES_ON)fetch('challenges.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(Array.isArray(d)){lists.c=normalize(d);render()}}).catch(function(){});
 })();
 </script>

@@ -1132,16 +1132,18 @@ function viewReview(){
   var all=remote.slice(),items=[];
   all.forEach(function(q){
     var i=findLv(q),arr=listFor(q),dup=i>=0&&arr[i][1].some(function(v){return vkey(v[0])===vkey(q.player)});
-    var info,posIn=null;
+    var info,posIn=null,nameIn=null;
     if(i<0){
-      info=el('small',{text:'New level, not on the list yet. Choose where to place it:'});
+      info=el('small',{text:'New level, not on the list yet. Check the name, then choose its place and press Add level.'});
+      nameIn=el('input',{value:q.level,'aria-label':'Level name',style:'margin-top:6px'});
+      nameIn.addEventListener('change',function(){var v=nameIn.value.trim();if(v){q.level=v;render()}});
       posIn=el('input',{type:'number',min:'1',max:String(arr.length+1),value:String(q.pos||arr.length+1),style:'width:80px','aria-label':'Place at number'});
       posIn.addEventListener('input',function(){q.pos=posIn.value});
     }
     else if(dup)info=el('small',{class:'qbad',text:'Already a victor of '+arr[i][0]+' (#'+(i+1)+').'});
     else info=el('small',{text:arr[i][0]+' is #'+(i+1)+(q.id?' · ID '+q.id:'')});
     var left=el('div',{class:'stx'},[el('b',{text:q.player+' → '+q.level}),info,
-      (q.id&&i<0?el('small',{text:'Level ID '+q.id}):null),
+      (nameIn),(q.id&&i<0?el('small',{text:'Level ID '+q.id}):null),
       (okLink(q.url)?el('a',{class:'qlink',href:q.url,target:'_blank',rel:'noopener noreferrer',text:'Watch video ↗'}):el('small',{class:'qbad',text:'Video link is missing or not https.'}))].filter(Boolean));
     var cb=el('input',{type:'checkbox'});cb.checked=!!q.mobile;cb.addEventListener('change',function(){q.mobile=cb.checked;if(!q.remote)saveQueue()});
     var ok=el('button',{class:'btn main',type:'button',text:i<0?'Add level':'Approve',on:{click:function(){approveItem(q)}}});
@@ -1165,10 +1167,7 @@ function viewSuggest(){
     el('option',{value:'Add a level',text:'Add a new level to a list'}),
     el('option',{value:'Other',text:'Something else (rules, site, ideas)'})]);
   var which=el('select',{'aria-label':'Which list'},[el('option',{value:'Demon list',text:'Demon list'})].concat(CHALLENGES_ON?[el('option',{value:'Challenge list',text:'Challenge list'})]:[]));
-  var lv=el('input',{list:'slv',placeholder:'Type a level name'});
-  var dl=el('datalist',{id:'slv'});
-  function fillDl(){dl.textContent='';(which.value==='Demon list'?lists.d:lists.c).forEach(function(l){dl.appendChild(el('option',{value:l[0]}))})}
-  fillDl();
+  var lv=el('input',{placeholder:'Type the level name',autocomplete:'off'});
   var wl=el('label',{text:'Level'}),wlist=el('label',{text:'List'}),wp=el('label',{text:'Where should it be placed?'});
   var pl=el('input',{placeholder:'e.g. #5, or between Hyper Paradox and Bxy'});
   var t=el('textarea',{rows:'6',maxlength:'1500',placeholder:'Explain your reasoning: why should it move or be added?'});
@@ -1179,7 +1178,7 @@ function viewSuggest(){
     pl.style.display=other?'none':'';wp.style.display=other?'none':'';
     wp.textContent=mv?'Where should it be placed?':'Where should it be placed? (optional)';
   }
-  type.addEventListener('change',sync);which.addEventListener('change',fillDl);sync();
+  type.addEventListener('change',sync);sync();
   var b=el('button',{class:'btn main',text:'Send suggestion',on:{click:async function(){
     var pv=p.value.trim(),tv=t.value.trim(),lvv=lv.value.trim(),plv=pl.value.trim(),other=type.value==='Other';
     if(!pv){m.textContent='Enter your nickname.';return}
@@ -1214,12 +1213,11 @@ function viewSuggest(){
   return el('div',{class:'narrow'},[el('div',{class:'box pad'},[el('h2',{class:'t',style:'text-align:left;font-size:28px',text:'Suggestions'}),
     el('p',{class:'lead',text:'Think a level is placed wrong, or that a level should be added? Tell us and we will look at it.'}),
     el('label',{text:'Nickname'}),p,el('label',{text:'What is your suggestion about?'}),type,
-    wlist,which,wl,lv,dl,wp,pl,el('label',{text:'Your reasoning'}),t,el('div',{class:'actions',style:'margin-top:16px'},[b]),m])]);
+    wlist,which,wl,lv,wp,pl,el('label',{text:'Your reasoning'}),t,el('div',{class:'actions',style:'margin-top:16px'},[b]),m])]);
 }
 function viewSubmit(){
   var p=el('input',{placeholder:'Your nickname'});
-  var s=el('input',{list:'lv',placeholder:'Type a level name'});
-  var dl=el('datalist',{id:'lv'});lists.d.concat(lists.c).forEach(function(l){dl.appendChild(el('option',{value:l[0]}))});
+  var s=el('input',{placeholder:'Type the level name',autocomplete:'off'});
   var which=el('select',{'aria-label':'Which list'},[el('option',{value:'Demon list',text:'Demon list'})].concat(CHALLENGES_ON?[el('option',{value:'Challenge list',text:'Challenge list'})]:[]));
   var idf=el('input',{inputmode:'numeric',placeholder:'Level ID (numbers only)',maxlength:'12','aria-label':'Level ID'});
   function fillId(){var k=lkey(s.value);var arr=lists.d.concat(lists.c);for(var i=0;i<arr.length;i++){if(lkey(arr[i][0])===k&&arr[i][3]){idf.value=arr[i][3];return}}}
@@ -1242,7 +1240,7 @@ function viewSubmit(){
   }}});
   return el('div',{class:'narrow'},[el('div',{class:'box pad'},[el('h2',{class:'t',style:'text-align:left;font-size:28px',text:'Submit a record'}),
     el('p',{class:'lead',text:'Send us your completion and we will review it. The level does not have to be on the list yet.'}),
-    el('label',{text:'Player'}),p,el('label',{text:'List',style:CHALLENGES_ON?'':'display:none'}),(function(){if(!CHALLENGES_ON)which.style.display='none';return which})(),el('label',{text:CHALLENGES_ON?'Level or challenge':'Level'}),s,dl,el('label',{text:'Level ID'}),idf,el('label',{text:'Video of your completion (YouTube, TikTok or Medal)'}),u,
+    el('label',{text:'Player'}),p,el('label',{text:'List',style:CHALLENGES_ON?'':'display:none'}),(function(){if(!CHALLENGES_ON)which.style.display='none';return which})(),el('label',{text:CHALLENGES_ON?'Level or challenge':'Level'}),s,el('label',{text:'Level ID'}),idf,el('label',{text:'Video of your completion (YouTube, TikTok or Medal)'}),u,
     el('label',{class:'opt'},[mob,document.createTextNode('📱 I completed this on mobile')]),
     el('div',{class:'actions',style:'margin-top:20px'},[b]),m])]);
 }

@@ -360,7 +360,7 @@ function loadPending(){
   remoteState='loading';remoteErr='';
   fetch(PENDING_URL+'?key='+encodeURIComponent(pendKey)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(d){
     if(!d||!d.ok)throw new Error(d&&d.error==='denied'?'Wrong secret key.':'Could not load pending submissions.');
-    remote=(d.items||[]).map(function(x){return {rid:String(x.id),player:String(x.player||''),level:String(x.level||''),id:String(x.levelId||''),url:String(x.video||''),list:/challenge/i.test(x.list||'')?'Challenge list':'Demon list',mobile:!!x.mobile,remote:true}}).filter(function(q){return q.player&&q.level});
+    remote=(d.items||[]).map(function(x){return {rid:String(x.id),player:String(x.player||'?'),level:String(x.level||'?'),id:String(x.levelId||'').replace(/^'/,''),url:String(x.video||''),list:/challenge/i.test(x.list||'')?'Challenge list':'Demon list',mobile:!!x.mobile,remote:true}});
     remoteState='done';render();
   }).catch(function(e){remoteState='error';remoteErr=(e&&e.message)||String(e);render()});
 }
@@ -521,7 +521,7 @@ var ISLANDS=[
                :[['players:demons','Leaderboard']],
   [['guides','Guidelines'],['submit','Submit'],['suggest','Suggestions'],['changelog','Changelog']]
 ];
-function go(t){tab=t;q='';notice='';openIdx=-1;selIdx=0;playUrl='';render();window.scrollTo(0,0)}
+function go(t){tab=t;q='';notice='';openIdx=-1;selIdx=0;playUrl='';if(t==='review'&&remoteState!=='loading')remoteState='idle';render();window.scrollTo(0,0)}
 function renderNav(){
   nav.textContent='';
   navIslands().forEach(function(isl){
@@ -1014,6 +1014,18 @@ function viewSettings(){
       row('Web app link','From your Apps Script deployment (see pending-script.gs)',pu),
       row('Secret key','The SECRET from the script. Only stored in this browser',pk),
       el('div',{class:'srow'},[el('div',{class:'stx'},[el('small',{text:'The submit form sends records here, and they show up in the Review tab.'}),pe]),
+        el('button',{class:'btn',type:'button',text:'Test connection',on:{click:async function(){
+          var a1=pu.value.trim(),k=pk.value.trim();
+          if(!okPending(a1)){pe.textContent='Paste the web app link first (it ends with /exec).';return}
+          pe.textContent='Testing...';
+          try{
+            var r=await fetch(a1+'?key='+encodeURIComponent(k||'x')+'&t='+Date.now());
+            var d=await r.json();
+            if(d&&d.ok)pe.textContent='Connected! '+(d.items||[]).length+' submission(s) waiting.';
+            else if(d&&d.error==='denied')pe.textContent='The script answered, but the secret key does not match the SECRET in the script.';
+            else pe.textContent='The script answered with an error.';
+          }catch(e){pe.textContent='Could not reach the script. In Apps Script open Deploy > Manage deployments, edit it, set Who has access to Anyone, choose New version and Deploy.'}
+        }}}),
         el('button',{class:'btn main',type:'button',text:'Save',on:{click:function(){
           var a1=pu.value.trim(),k=pk.value.trim();
           if(a1&&!okPending(a1)){pe.textContent='That is not a Google Apps Script web app link (it should end with /exec).';return}
@@ -1235,7 +1247,7 @@ function viewSubmit(){
       var d=await pendPost({action:'submit',player:pv,list:which.value,level:lv,levelId:iv,video:uv,mobile:mob.checked});
       if(!d||!d.ok)throw new Error((d&&d.error)||'Could not send');
       m.textContent='Submitted! Your record is now pending review.';p.value='';s.value='';u.value='';idf.value='';mob.checked=false;
-    }catch(e){m.textContent='Submit failed: '+(e.message||e)}
+    }catch(e){m.textContent=(e instanceof TypeError)?'Could not reach the submission service. Please tell the admin (the Apps Script setup needs checking).':'Submit failed: '+(e.message||e)}
     b.disabled=false;
   }}});
   return el('div',{class:'narrow'},[el('div',{class:'box pad'},[el('h2',{class:'t',style:'text-align:left;font-size:28px',text:'Submit a record'}),

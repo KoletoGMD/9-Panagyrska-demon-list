@@ -1,5 +1,15 @@
 [
  {
+  "t": "2026-12-13T12:11:32.639Z",
+  "k": "record",
+  "x": "[Challenge] Wotera197 beat NecrO"
+ },
+ {
+  "t": "2026-12-13T12:11:32.638Z",
+  "k": "add",
+  "x": "[Challenge] NecrO was added at #2"
+ },
+ {
   "t": "2026-12-10T14:34:54.870Z",
   "k": "rename",
   "x": "Jesse Pinkman was renamed to Jesse Shitman"
@@ -15,14 +25,9 @@
   "x": "Lone moved from #44 to #45"
  },
  {
-  "t": "2026-12-09T20:34:14.897Z",
-  "k": "move",
-  "x": "Lone moved from #48 to #44"
- },
- {
   "t": "2026-12-09T20:33:56.304Z",
   "k": "add",
-  "x": "Lone was added at #48"
+  "x": "Lone was added at #44"
  },
  {
   "t": "2026-12-09T20:31:06.868Z",

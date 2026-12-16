@@ -389,9 +389,9 @@ function ptsAt(i){
   var m=Math.max(1,n-3);
   if(m===1)return max;
   var t=(r-1)/(m-1),e=Math.exp(-STEEPNESS);
-  return Math.max(4,Math.round(4+(max-4)*(Math.exp(-STEEPNESS*t)-e)/(1-e)));
+  return 4+(max-4)*(Math.exp(-STEEPNESS*t)-e)/(1-e);
 }
-function p2(p){return String(Math.round(p))}
+function p2(p){return (Math.round(p*100)/100).toFixed(2)}
 function vkey(n){return String(n).trim().toLowerCase()}
 function lkey(n){return String(n).toLowerCase().replace(/[^a-z0-9]/g,'')}
 function ytId(u){var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/))([\w-]{11})/.exec(u||'');return m?m[1]:null}
